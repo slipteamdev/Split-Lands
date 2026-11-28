@@ -5,22 +5,18 @@ public class Splash : Skill
 {
     [SerializeField] private Sprite destruction;
 
-    private GameObject area;
+    [SerializeField] private GameObject area;
     private float showAreaTime = 0.25f;
 
     private void Start()
     {
-        area = this.gameObject.transform.GetChild(0).GetChild(0).gameObject;
         area.SetActive(false);
     }
     public override void Execute()
     {
-        float angle = Mathf.Atan2(playerContext.Orientation.y, playerContext.Orientation.x) * Mathf.Rad2Deg;
-        area.SetActive(true);
-        this.transform.rotation = Quaternion.Euler(0f, 0f, angle);
 
         Map.Draw(this.transform.localPosition, destruction, playerContext.Team, playerContext.Orientation);
-
+        area.SetActive(true);
         StartCoroutine(hideArea());
 
 

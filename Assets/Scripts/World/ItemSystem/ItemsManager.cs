@@ -140,6 +140,25 @@ public class ItemsManager : MonoBehaviour
         return null;
     }
 
+    public static void GetItemsInRadius(Transform canvasTransform, Vector3 centerWorldPos, float radius, List<GameObject> results)
+    {
+        results.Clear();
+        Vector2 centerLocal = canvasTransform.InverseTransformPoint(centerWorldPos);
+        float sqrRadius = radius * radius;
+
+        for (int i = 0; i < allItems.Count; i++)
+        {
+            GameObject item = allItems[i];
+            if (item == null) continue;
+
+            Vector2 itemLocal = canvasTransform.InverseTransformPoint(item.transform.position);
+            if ((itemLocal - centerLocal).sqrMagnitude <= sqrRadius)
+            {
+                results.Add(item);
+            }
+        }
+    }
+
 
 }
 

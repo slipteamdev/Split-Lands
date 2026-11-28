@@ -95,7 +95,7 @@ GameObject:
   - component: {fileID: 5755159325290059417}
   - component: {fileID: 1680505317518037761}
   - component: {fileID: 7719304459045219693}
-  - component: {fileID: 850465224979084990}
+  - component: {fileID: 4120538662842706379}
   - component: {fileID: 6063239388250433975}
   m_Layer: 0
   m_Name: Tucan
@@ -370,7 +370,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillManager
   basicSkill: {fileID: 7719304459045219693}
-  specialSkill: {fileID: 850465224979084990}
+  specialSkill: {fileID: 4120538662842706379}
   ultimateSkill: {fileID: 6063239388250433975}
 --- !u!114 &7719304459045219693
 MonoBehaviour:
@@ -390,7 +390,7 @@ MonoBehaviour:
   type: 0
   currentCooldown: 0
   destruction: {fileID: 21300000, guid: 64de8ecc9f5fc6442b38723bcbf2393c, type: 3}
---- !u!114 &850465224979084990
+--- !u!114 &4120538662842706379
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -399,87 +399,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 61643615991159963}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 43b0d65e4de9b4547893a19271a20e4c, type: 3}
+  m_Script: {fileID: 11500000, guid: d1c5b79800a08b14e9c637bbfe4d992e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BoomerangSkill
-  skillName: Boomerang
-  icon: {fileID: 21300000, guid: 4252900f330b7d342a0da1d58a2d3d2d, type: 3}
-  baseCooldown: 7.5
+  m_EditorClassIdentifier: Assembly-CSharp::WindRingSkill
+  skillName: Wind Ring
+  icon: {fileID: 0}
+  baseCooldown: 7
   type: 1
   currentCooldown: 0
-  boomerangPrefab: {fileID: 6156364861308150156, guid: 798ebad5e48fb3942b293399c5fe39c6, type: 3}
-  maxSpeed: 1300
-  minSpeed: 80
-  maxDistance: 450
-  catchRadius: 30
-  destruction: {fileID: 21300000, guid: aac6ca0fcad90454898a5b221c516b11, type: 3}
-  outwardSpeedCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.2
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  returnTime: 2.5
-  returnSpeedCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.2
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  pullRadius: 600
+  pullSpeed: 500
+  duration: 2
+  canStealFromPlayers: 0
 --- !u!114 &6063239388250433975
 MonoBehaviour:
   m_ObjectHideFlags: 0
