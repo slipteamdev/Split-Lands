@@ -4467,6 +4467,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameStarter
   UIManager: {fileID: 188909728}
   pauseManager: {fileID: 1460354619}
+  gameManager: {fileID: 2070141379}
   spawnPoints:
   - {fileID: 1510270018}
   - {fileID: 1784010789}
@@ -7568,6 +7569,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2070141380}
   - component: {fileID: 2070141379}
+  - component: {fileID: 2070141381}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -7590,6 +7592,7 @@ MonoBehaviour:
   endSceneName: EndScene
   endGameThreshold: 0.9
   animalSpawner: {fileID: 1174899952}
+  cooldownSpeedAdjuster: {fileID: 2070141381}
   increasedSpawnSpeedThreshold: 60
   spawnSpeedBonus: 1.5
 --- !u!4 &2070141380
@@ -7607,6 +7610,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2070141381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2070141378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9a2cd8fce7471d4b91d5e287e4dabce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CooldownSpeedAdjuster
+  loosingThreshold: 0.5
+  winningThreshold: 0.7
+  loosingMultiplier: 1
+  winningMultiplier: 2
 --- !u!1 &2081279409
 GameObject:
   m_ObjectHideFlags: 0
