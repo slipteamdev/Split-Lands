@@ -94,5 +94,5 @@ MonoBehaviour:
   tier: 1
   playerContext: {fileID: 0}
   duration: 15
-  multiplier: 0.5
+  multiplier: 0.4
   desvanecimiento: 2
