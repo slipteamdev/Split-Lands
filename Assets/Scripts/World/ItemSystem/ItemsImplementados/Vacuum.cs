@@ -36,7 +36,7 @@ public class Vacuum : Item
             return;
         }
 
-        float charAngleDeg = Mathf.Atan2(playerContext.orientation.y, playerContext.orientation.x) * Mathf.Rad2Deg;
+        float charAngleDeg = Mathf.Atan2(forwardDirection.y, forwardDirection.x) * Mathf.Rad2Deg;
         windImage.rectTransform.localRotation = Quaternion.Euler(0f, 0f, charAngleDeg - (coneAngle * 0.5f));
 
         Vector2 dirNormalized = forwardDirection.normalized;
@@ -60,14 +60,16 @@ public class Vacuum : Item
     private IEnumerator PullItemsRoutine(Transform objectiveTransform, Transform canvasTransform)
     {
         float elapsed = 0f;
+        Vector2 direction = playerContext.orientation;
 
         while (elapsed < duration)
         {
+            if (playerContext.MoveInputAllowed) { direction = playerContext.orientation; }
             Vector3 objectivePosition = objectiveTransform.position;
             // Busca los objetos actualmente en el radio 
             ItemsManager.GetItemsInRadius(playerContext.canvas.transform, playerContext.transform.position, pullRadius, itemsInRange);
             // Filtramos a los que esten dentro del alcance del cono
-            FilterByCone(playerContext.canvas.transform, playerContext.transform.position, playerContext.orientation, coneAngle, itemsInRange);
+            FilterByCone(playerContext.canvas.transform, playerContext.transform.position, direction, coneAngle, itemsInRange);
 
             Vector3 objectiveLocalPos = canvasTransform.InverseTransformPoint(objectivePosition);
 

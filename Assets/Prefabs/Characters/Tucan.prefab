@@ -311,6 +311,7 @@ MonoBehaviour:
   tormenta:
   - {fileID: 0}
   - {fileID: 0}
+  MapCooldownMultiplier: 1
   <StunDurationMultiplier>k__BackingField: 1.1
 --- !u!114 &3801084509376741761
 MonoBehaviour:
@@ -425,10 +426,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WindGeneratorSkill
   skillName: Wind Generator
   icon: {fileID: 0}
-  baseCooldown: 13
+  baseCooldown: 14.5
   type: 2
   currentCooldown: 0
-  itemTiersToGenerate: 020000000100000000000000
+  itemTiersToGenerate: 02000000000000000100000000000000
   spawnRadius: 2
 --- !u!1 &809310908199906980
 GameObject:

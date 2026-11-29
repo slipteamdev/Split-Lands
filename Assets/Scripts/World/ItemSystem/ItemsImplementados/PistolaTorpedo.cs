@@ -25,7 +25,7 @@ public class PistolaTorpedo : Item
         if (PlayerOwner == null) return;
         if (usos + 1 >= BalasMaximas) destructionAllowed = true;
         playerContext = PlayerOwner.GetComponent<PlayerContext>();
-        GameObject torpedoInit = Instantiate(torpedo, transform.position, Quaternion.identity, playerContext.canvas.transform);
+        GameObject torpedoInit = Instantiate(torpedo, playerContext.transform.position, Quaternion.identity, playerContext.canvas.transform);
         torpedoInit.GetComponent<Torpedo>().Init(playerContext.orientation, speed, destruction, playerContext.Team);
         usos++;
         if (usos >= BalasMaximas)
@@ -35,10 +35,6 @@ public class PistolaTorpedo : Item
             Destroy(gameObject);
         }
 
-        // SFX
-        if (AudioManager.instance != null)
-        {
-            AudioManager.instance.PlayBombSFX();
-        }
+
     }
 }

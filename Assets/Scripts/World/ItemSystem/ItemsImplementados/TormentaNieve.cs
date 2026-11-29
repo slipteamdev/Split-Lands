@@ -34,11 +34,6 @@ public class TormentaNieve : Item
 
         transform.position = playerContext.transform.position + new Vector3(0, 2, 0);
 
-        PlayerContext other = PlayerOwner.GetComponent<PlayerContext>().EnemyPlayer.GetComponent<PlayerContext>();
-        other.ApplyMovementSpeedModifier(movementSpeedMultiplier, duration);
-        other.ApplyCooldownSpeedModifier(cooldownSpeedMultiplier, duration);
-
-
         gira.enabled = true;
         StartCoroutine(GoToEnemy());
 

@@ -585,6 +585,7 @@ MonoBehaviour:
   tormenta:
   - {fileID: 0}
   - {fileID: 0}
+  MapCooldownMultiplier: 1
   <StunDurationMultiplier>k__BackingField: 0.9
 --- !u!114 &7417975096859843874
 MonoBehaviour:
@@ -692,7 +693,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DebuffRingSkill
   skillName: Debuff Ring
   icon: {fileID: 0}
-  baseCooldown: 12
+  baseCooldown: 12.5
   type: 1
   currentCooldown: 0
   debuffRingPrefab: {fileID: 5666454890488392803, guid: a22d4afc44bd67d42b2cfd9d6bf4fb38, type: 3}
@@ -719,7 +720,7 @@ MonoBehaviour:
   duration: 15
   movementSpeedMultiplier: 0.5
   cooldownSpeedMultiplier: 0.5
-  stunDurationMultiplier: 1.5
+  stunDurationMultiplier: 1.33
 --- !u!1 &4721660904901790438
 GameObject:
   m_ObjectHideFlags: 0
