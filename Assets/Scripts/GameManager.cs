@@ -6,26 +6,46 @@ public class GameManager : MonoBehaviour
     [SerializeField] private string endSceneName = "EndScene";
     [SerializeField] private float endGameThreshold = 0.9f;
     [SerializeField] private AnimalSpawner animalSpawner;
+    [SerializeField] private CooldownSpeedAdjuster cooldownSpeedAdjuster;
 
     [SerializeField] private float increasedSpawnSpeedThreshold = 60f;
     [SerializeField] private float spawnSpeedBonus = 1f;
 
+    private PlayerContext player1;
+    private PlayerContext player2;
+
+    private float progress;
+
     private bool speedIncreased = false;
+
+    public void Init(GameObject p1, GameObject p2)
+    {
+        player1 = p1.GetComponent<PlayerContext>();
+        player2 = p2.GetComponent<PlayerContext>();
+    }
 
     // Update is called once per frame
     void Update()
     {
+        progress = Map.normalicedProgress;
+
         if (Timer.remainingTime <= 0)
         {
             EndGameWithWinner();
         }
-        if (Map.normalicedProgress >= endGameThreshold || Map.normalicedProgress <= (1 - endGameThreshold))
+        if (progress >= endGameThreshold || progress <= (1 - endGameThreshold))
         {
             EndGameWithWinner();
         }
         if (Timer.remainingTime <= increasedSpawnSpeedThreshold && speedIncreased == false)
         {
             IncreaseSpawnSpeed();
+        }
+
+        if (cooldownSpeedAdjuster != null && player1 != null && player2 != null)
+        {
+            cooldownSpeedAdjuster.ApplyMapCooldownModifier(player1, progress);
+            cooldownSpeedAdjuster.ApplyMapCooldownModifier(player2, 1 - progress);
         }
     }
 
@@ -40,7 +60,7 @@ public class GameManager : MonoBehaviour
 
     private void EndGameWithWinner()
     {
-        GameData.Instance.SetGameResult(Map.normalicedProgress);
+        GameData.Instance.SetGameResult(progress);
         SceneManager.LoadScene(endSceneName);
     }
 }

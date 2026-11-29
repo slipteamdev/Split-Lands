@@ -61,6 +61,11 @@ public class Torpedo : MonoBehaviour
 
     private void Explode()
     {
+        // SFX
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.PlayBombSFX();
+        }
         moving = false;
         rb.linearVelocity = Vector2.zero;
         this.GetComponent<Collider>().enabled = false;

@@ -914,6 +914,7 @@ MonoBehaviour:
   tormenta:
   - {fileID: 0}
   - {fileID: 0}
+  MapCooldownMultiplier: 1
   <StunDurationMultiplier>k__BackingField: 0.8
 --- !u!114 &6158205245730392224
 MonoBehaviour:
@@ -1009,7 +1010,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DashNSplash
   skillName: Dash Attack
   icon: {fileID: 21300000, guid: 456b2883327543340b4d0ebed81edcec, type: 3}
-  baseCooldown: 8
+  baseCooldown: 7
   type: 1
   currentCooldown: 0
   BaseDestructionSplash: {fileID: 21300000, guid: b9612ba60bc926349b65111de2bc45dc, type: 3}
@@ -1021,8 +1022,8 @@ MonoBehaviour:
   BerserkDestructionDash: {fileID: 21300000, guid: b243507a3758ea34fa2bd010db8c0727, type: 3}
   BerserkDashDistance: 8
   BerserkDashSpeed: 32
-  BerserkEndLag: 0.6
-  BerserkCooldownSpeedMultiplier: 2
+  BerserkEndLag: 0.7
+  BerserkCooldownSpeedMultiplier: 1.75
 --- !u!114 &3485531841016437428
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -5,6 +5,8 @@ public class GameStarter : MonoBehaviour
 {
     [SerializeField] private UIManager UIManager;
     [SerializeField] private PauseManager pauseManager;
+    [SerializeField] private GameManager gameManager;
+
     [SerializeField] private Transform[] spawnPoints;
     [SerializeField] private Canvas canvas;
     [SerializeField] private Map map;
@@ -75,6 +77,9 @@ public class GameStarter : MonoBehaviour
         playerList[1].GetComponent<PlayerContext>().tormenta[1] = tormentas[3];
         // Asignamos input
         PlayerInputManagerInitialicer.Init(playerList[0], playerList[1]);
+
+        // Referencia para GameManager
+        gameManager.Init(playerList[0], playerList[1]);
 
         // Referencia para la pausa
         pauseManager.init(playerList[0], playerList[1]);

@@ -81,18 +81,25 @@ public class DashNSplashSkill : Skill
         this.GetComponent<Movement>().UpdateSpritePos(); //pa que no se vuelva loco
 
 
-        area.SetActive(true);
+        StartCoroutine(ShowArea());
         //area.transform.rotation = Quaternion.Euler(0f, 0f, angle);
         Draw(destructionSplash);
 
         this.transform.localRotation = Quaternion.identity;
 
-        yield return new WaitForSeconds(showAreaTime);
-        area.SetActive(false);
+
+
         yield return new WaitForSeconds(endLag);
         playerContext.AllowMoveInput();
         playerContext.AllowItem();
         playerContext.AllowSkill();
+    }
+
+    IEnumerator ShowArea()
+    {
+        area.SetActive(true);
+        yield return new WaitForSeconds(showAreaTime);
+        area.SetActive(false);
     }
 
     public void NormalMode()

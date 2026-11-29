@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SocialPlatforms;
 using UnityEngine.UI;
 
 public class Map : MonoBehaviour
 {
     public enum Team { Team1, Team2, None }
-    
+
     private static Map Instance;
 
     [SerializeField] private Image mask;
@@ -16,7 +15,7 @@ public class Map : MonoBehaviour
     [SerializeField] private MeshFilter edgesMeshFilter;
     [SerializeField] private MeshCollider edgesMeshCollider;
     [Space]
-    
+
     private Transform player1;
     private Transform player2;
 
@@ -109,7 +108,7 @@ public class Map : MonoBehaviour
         /**/
         float viewport_x = ((float)x / 1920) + 0.5f;
         float viewport_y = ((float)y / 1080) + 0.5f;
-        
+
 
         x = Mathf.FloorToInt(viewport_x * Instance.MapWidth);
         y = Mathf.FloorToInt(viewport_y * Instance.MapHeight);
@@ -125,7 +124,7 @@ public class Map : MonoBehaviour
 
         int enemyX = 0;
         int enemyY = 0;
-        if(team == Team.Team1)
+        if (team == Team.Team1)
         {
             enemyX = ((int)Instance.player2.transform.localPosition.x);
             enemyY = ((int)Instance.player2.transform.localPosition.y);
@@ -204,7 +203,7 @@ public class Map : MonoBehaviour
 
         if (!has_updated) return;
 
-        FixNonsenseEdges(x - (width / 2), y - (height / 2), destruction, team);
+        //FixNonsenseEdges(x - (width / 2), y - (height / 2), destruction, team);
 
         Instance.terrainMask.Apply();
         Instance.UpdateEdgesMesh();
