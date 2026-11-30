@@ -203,7 +203,7 @@ public class Map : MonoBehaviour
 
         if (!has_updated) return;
 
-        //FixNonsenseEdges(x - (width / 2), y - (height / 2), destruction, team);
+        FixNonsenseEdges(x - (width / 2), y - (height / 2), destruction, team);
 
         Instance.terrainMask.Apply();
         Instance.UpdateEdgesMesh();
@@ -251,6 +251,7 @@ public class Map : MonoBehaviour
 
                 if (!has_same_team_neighbor)
                 {
+                    debug.Log($"Fixing nonsense edge at ({x_pos}, {y_pos}) for team {current_team}");
                     pixelCount[current_team - 1]--;
 
                     if (has_enemy_team_neighbor)
