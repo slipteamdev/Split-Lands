@@ -272,7 +272,7 @@ MonoBehaviour:
     m_ActionId: 37fc2903-a721-4788-b70c-5a681932cda7
     m_ActionName: 'Gameplay/Ultimate[/XInputControllerWindows/buttonNorth,/Keyboard/h,/Keyboard/semicolon]'
   m_NeverAutoSwitchControlSchemes: 1
-  m_DefaultControlScheme: 
+  m_DefaultControlScheme: GamePad
   m_DefaultActionMap: Gameplay
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
