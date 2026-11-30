@@ -959,7 +959,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58fb53ca88ddeab488557f13e98c1cb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerItemsManager
-  minDistance: 110
+  minDistance: 120
   topOfMyHead: {fileID: 6665901948308267474}
 --- !u!114 &4848785550664035625
 MonoBehaviour:
@@ -990,12 +990,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasicSkill
   skillName: Slash
   icon: {fileID: 21300000, guid: 02795119f7c26154691e6d77fca60c16, type: 3}
-  baseCooldown: 0.5
+  baseCooldown: 0.4
   type: 0
   currentCooldown: 0
   BaseDestruction: {fileID: 21300000, guid: 5d600e9e39154ee4d942c99ac6dc79c4, type: 3}
   BerserkDestruction: {fileID: 21300000, guid: 43b93c2ed5b84cd4ca89626b6baa7311, type: 3}
-  BerserkCooldownSpeedMultiplier: 1.5
+  BerserkCooldownSpeedMultiplier: 1.2
 --- !u!114 &4778663574898220405
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1010,20 +1010,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DashNSplash
   skillName: Dash Attack
   icon: {fileID: 21300000, guid: 456b2883327543340b4d0ebed81edcec, type: 3}
-  baseCooldown: 7
+  baseCooldown: 6
   type: 1
   currentCooldown: 0
   BaseDestructionSplash: {fileID: 21300000, guid: b9612ba60bc926349b65111de2bc45dc, type: 3}
   BaseDestructionDash: {fileID: 21300000, guid: 0ae23830c50ef1b4f9da33c40c3ba297, type: 3}
   BaseDashDistance: 6
   BaseDashSpeed: 24
-  BaseEndLag: 1
+  BaseEndLag: 0.9
   BerserkDestructionSplash: {fileID: 21300000, guid: 5c5f03fe8a2c0de4c941c28414407caf, type: 3}
   BerserkDestructionDash: {fileID: 21300000, guid: b243507a3758ea34fa2bd010db8c0727, type: 3}
   BerserkDashDistance: 8
   BerserkDashSpeed: 32
-  BerserkEndLag: 0.7
-  BerserkCooldownSpeedMultiplier: 1.75
+  BerserkEndLag: 0.6
+  BerserkCooldownSpeedMultiplier: 1.5
 --- !u!114 &3485531841016437428
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1038,7 +1038,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BerserkSkill
   skillName: Berserk Mode
   icon: {fileID: 21300000, guid: c9eb81da4c296b64899a00fdc4a19604, type: 3}
-  baseCooldown: 30
+  baseCooldown: 27
   type: 2
   currentCooldown: 0
   duration: 10

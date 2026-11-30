@@ -44,6 +44,7 @@ public class BerserkSkill : Skill
         if (dash != null) dash.BerserkMode();
         if (slash != null) slash.BerserkMode();
         playerContext.ApplyVisualCooldownSpeedModifier(2, duration);
+        playerContext.ApplyStunDurationModifier(0.7f, duration);
 
         fuego.enabled = true;
 

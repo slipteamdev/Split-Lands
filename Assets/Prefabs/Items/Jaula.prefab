@@ -94,5 +94,5 @@ MonoBehaviour:
   tier: 1
   playerContext: {fileID: 0}
   desvanecimiento: 2
-  duracion: 10
+  duracion: 7
   jaulaPrefab: {fileID: 1436716336796490623, guid: b1468876dee32aa4e9311d9d80667ca9, type: 3}

@@ -586,7 +586,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   MapCooldownMultiplier: 1
-  <StunDurationMultiplier>k__BackingField: 0.9
+  <StunDurationMultiplier>k__BackingField: 1.1
 --- !u!114 &7417975096859843874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -698,7 +698,7 @@ MonoBehaviour:
   currentCooldown: 0
   debuffRingPrefab: {fileID: 5666454890488392803, guid: a22d4afc44bd67d42b2cfd9d6bf4fb38, type: 3}
   debuffRingSprite: {fileID: 21300000, guid: c46566b627f977e42bd9810e755b5e58, type: 3}
-  duration: 5
+  duration: 4.5
   radius: 270
 --- !u!114 &3988747390486689296
 MonoBehaviour:

@@ -340,7 +340,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11a19c15fd686be40baef3ede6ade453, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movement
-  speed: 7.5
+  speed: 7
   CharacterSprite: {fileID: 2014290903812347730}
   invertedConfusion: {fileID: 7248294243177166114}
   stunConfusion: {fileID: 5256614740317849498}
@@ -387,7 +387,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WingAttackSkill
   skillName: Wing Attack
   icon: {fileID: 0}
-  baseCooldown: 0.7
+  baseCooldown: 0.75
   type: 0
   currentCooldown: 0
   destruction: {fileID: 21300000, guid: 64de8ecc9f5fc6442b38723bcbf2393c, type: 3}
