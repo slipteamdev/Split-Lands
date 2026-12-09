@@ -36,10 +36,25 @@ public class Bomb_a : Item
 
         ItemsManager.RemoveObject(this.gameObject);
 
+        Init(playerContext.Orientation, playerContext.transform.position, playerContext, PlayerOwner);
+
+        // Mensaje identificador
+        Debug.Log($" ha usado el objeto " + $"{ItemName} .");
+
+    }
+
+    public void Init(Vector2 direction, Vector3 initPosition, PlayerContext player, GameObject Owner)
+    {
+        this.SetOwner(Owner);
+        collider = GetComponent<Collider>();
+        playerContext = player;
+
         IgnoreSpecificCollisions();
 
-        Vector2 direction = playerContext.Orientation;
-        transform.position = playerContext.transform.position + new Vector3(direction.x, direction.y, 0);
+        area = this.gameObject.transform.GetChild(0).gameObject;
+        area.SetActive(false);
+
+        transform.position = initPosition + new Vector3(direction.x, direction.y, 0f);
 
         // LE VAMOS A CREAR ELL PUTO RIGIDBODY CUANDO YA NO TIENE DE PADRE AL JUGADOR XQ SINO PETA, ASI QUE AQUI LE PONGO TOS LOS VALORES DE MIERDA PARA QUE NO EXPLOTE
         rb = this.gameObject.AddComponent<Rigidbody>();
@@ -55,11 +70,10 @@ public class Bomb_a : Item
 
         //StartCoroutine(ThrowBomb());
 
-        // Mensaje identificador
-        Debug.Log($" ha usado el objeto " + $"{ItemName} .");
+
 
         moving = true;
-        if (Map.ReadPixelAt(transform.localPosition.x, transform.localPosition.y) != playerContext.Team)
+        if (Map.ReadPixelAt(transform.localPosition.x, transform.localPosition.y) != player.Team)
         {
             Explode();
         }
@@ -132,6 +146,20 @@ public class Bomb_a : Item
                 }
                 break;
             }
+        }
+
+        // Por ahora esta seccion no ha funcionado. La dejo para revisar mas adelante
+        GameObject[] items = GameObject.FindGameObjectsWithTag("Item");
+        foreach (GameObject i in items)
+        {
+
+            Collider[] itemCols = i.GetComponents<Collider>();
+            foreach (Collider col in itemCols)
+            {
+                Physics.IgnoreCollision(collider, col, true);
+            }
+            break;
+
         }
     }
 }
