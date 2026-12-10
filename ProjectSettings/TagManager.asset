@@ -6,6 +6,7 @@ TagManager:
   tags:
   - MapEdge
   - Ray
+  - Item
   layers:
   - Default
   - TransparentFX
