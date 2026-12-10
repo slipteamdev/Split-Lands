@@ -579,7 +579,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerContext
   team: 0
   orientation: {x: 1, y: 0}
-  background: {fileID: 21300000, guid: c94eba81b5798b94aaa1a83f3d16b00b, type: 3}
+  background: {fileID: 21300000, guid: 8dede1e25b5e8e94dba115bb11d407d9, type: 3}
   EnemyPlayer: {fileID: 0}
   UIEfects: []
   tormenta:
