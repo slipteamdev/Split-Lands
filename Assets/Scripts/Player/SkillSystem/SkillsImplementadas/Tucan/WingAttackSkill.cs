@@ -15,7 +15,7 @@ public class WingAttackSkill : Skill
     }
     public override void Execute()
     {
-        //this.GetComponent<AnimationManager>().SetTrigger("Basico"); // pa la animacion
+        this.GetComponent<AnimationManager>().SetTrigger("basico"); // pa la animacion
 
         float angle = Mathf.Atan2(playerContext.Orientation.y, playerContext.Orientation.x) * Mathf.Rad2Deg;
         area.SetActive(true);

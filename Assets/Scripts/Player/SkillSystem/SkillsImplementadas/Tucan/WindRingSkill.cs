@@ -14,6 +14,8 @@ public class WindRingSkill : Skill
     private Coroutine pullCoroutine;
     public override void Execute()
     {
+        this.GetComponent<AnimationManager>().SetBool("especial", true);
+
         if (pullCoroutine != null)
         {
             StopCoroutine(pullCoroutine);
@@ -71,5 +73,7 @@ public class WindRingSkill : Skill
             elapsed += Time.deltaTime;
             yield return null;
         }
+
+        this.GetComponent<AnimationManager>().SetBool("especial", false);
     }
 }
