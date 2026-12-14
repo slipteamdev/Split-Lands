@@ -10,6 +10,8 @@ public class DashNSplashSkill : Skill
     [SerializeField] private float BaseDashDistance = 70f;   // Distancia total a recorrer
     [SerializeField] private float BaseDashSpeed = 500f;
     [SerializeField] private float BaseEndLag = 1f; // Tiempo que el jugador se queda sin poder actuar tras el ataque (balanceo)
+    [SerializeField] private float BaseDamageRadius = 2.5f;
+    [SerializeField] private float BaseStunTime = 2f;
 
     [Header("Atributos Berserk")]
     [SerializeField] private Sprite BerserkDestructionSplash;
@@ -18,6 +20,8 @@ public class DashNSplashSkill : Skill
     [SerializeField] private float BerserkDashSpeed = 700f;
     [SerializeField] private float BerserkEndLag = 0.4f; // Tiempo que el jugador se queda sin poder actuar tras el ataque (balanceo)
     [SerializeField] private float BerserkCooldownSpeedMultiplier = 1f;
+    [SerializeField] private float BerserkDamageRadius = 5f;
+    [SerializeField] private float BerserkStunTime = 3.5f;
 
     // Variables reales que se usan en ejecucion
     private Sprite destructionSplash;
@@ -25,6 +29,8 @@ public class DashNSplashSkill : Skill
     private float dashDistance;   // Distancia total a recorrer
     private float dashSpeed;
     private float endLag; // Tiempo que el jugador se queda sin poder actuar tras el ataque (balanceo)
+    private float damageRadius;
+    private float stunTime;
 
     private Rigidbody rb;
     private GameObject area;
@@ -81,6 +87,19 @@ public class DashNSplashSkill : Skill
         this.GetComponent<Movement>().UpdateSpritePos(); //pa que no se vuelva loco
 
 
+        GameObject rival = playerContext.EnemyPlayer;
+        Transform canvasTransform = playerContext.canvas.transform;
+        Vector2 selfLocalPos = canvasTransform.InverseTransformPoint(transform.position);
+        Vector2 rivalLocalPos = canvasTransform.InverseTransformPoint(rival.transform.position);
+
+        float sqrDistance = (rivalLocalPos - selfLocalPos).sqrMagnitude;
+        float sqrRange = damageRadius * damageRadius;
+
+        if (sqrDistance < sqrRange)
+        {
+            rival.GetComponent<PlayerContext>().Stun(stunTime);
+        }
+
         StartCoroutine(ShowArea());
         //area.transform.rotation = Quaternion.Euler(0f, 0f, angle);
         Draw(destructionSplash);
@@ -112,6 +131,8 @@ public class DashNSplashSkill : Skill
         SelfCooldownMultiplier = 1f;
         area.GetComponent<Image>().sprite = destructionSplash;
         area.transform.localScale = Vector3.one * 2.5f;
+        damageRadius = BaseDamageRadius;
+        stunTime = BaseStunTime;
     }
 
     public void BerserkMode()
@@ -124,6 +145,8 @@ public class DashNSplashSkill : Skill
         SelfCooldownMultiplier = BerserkCooldownSpeedMultiplier;
         area.GetComponent<Image>().sprite = BerserkDestructionSplash;
         area.transform.localScale = Vector3.one * 5f;
+        damageRadius = BerserkDamageRadius;
+        stunTime = BerserkStunTime;
     }
 
 
