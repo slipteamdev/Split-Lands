@@ -1019,7 +1019,7 @@ MonoBehaviour:
   BaseDashSpeed: 24
   BaseEndLag: 0.9
   BaseDamageRadius: 220
-  BaseStunTime: 2
+  BaseStunTime: 1.8
   BerserkDestructionSplash: {fileID: 21300000, guid: 5c5f03fe8a2c0de4c941c28414407caf, type: 3}
   BerserkDestructionDash: {fileID: 21300000, guid: b243507a3758ea34fa2bd010db8c0727, type: 3}
   BerserkDashDistance: 8
@@ -1027,7 +1027,7 @@ MonoBehaviour:
   BerserkEndLag: 0.6
   BerserkCooldownSpeedMultiplier: 1.5
   BerserkDamageRadius: 380
-  BerserkStunTime: 2.8
+  BerserkStunTime: 2.4
 --- !u!114 &3485531841016437428
 MonoBehaviour:
   m_ObjectHideFlags: 0
