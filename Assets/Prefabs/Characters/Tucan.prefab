@@ -305,7 +305,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerContext
   team: 1
   orientation: {x: 1, y: 0}
-  background: {fileID: 21300000, guid: 864bd886131854e418b0cc502b3d0d2d, type: 3}
+  background1: {fileID: 21300000, guid: 864bd886131854e418b0cc502b3d0d2d, type: 3}
+  background2: {fileID: 21300000, guid: 864bd886131854e418b0cc502b3d0d2d, type: 3}
   EnemyPlayer: {fileID: 0}
   UIEfects: []
   tormenta:
@@ -386,7 +387,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WingAttackSkill
   skillName: Wing Attack
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: dcc139bdea1de684da839bd6b4ae63cb, type: 3}
   baseCooldown: 0.75
   type: 0
   currentCooldown: 0
@@ -404,14 +405,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindRingSkill
   skillName: Wind Ring
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: bdd1c3d267404dd4ba0f2760e1f59ab2, type: 3}
   baseCooldown: 7
   type: 1
   currentCooldown: 0
   pullRadius: 600
-  pullSpeed: 500
-  duration: 2
+  pullSpeed: 750
+  duration: 1
   canStealFromPlayers: 0
+  areaIndicatorPref: {fileID: 960126586500159197, guid: 606e4c745ccafa34893d5d0b9843c110, type: 3}
 --- !u!114 &6063239388250433975
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -425,7 +427,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindGeneratorSkill
   skillName: Wind Generator
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 09844a54e396ef64a989b4ee075c6d12, type: 3}
   baseCooldown: 14.5
   type: 2
   currentCooldown: 0
