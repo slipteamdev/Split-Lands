@@ -11,7 +11,8 @@ public class PlayerContext : MonoBehaviour
     public RectTransform RectTransform { get; private set; }
     public Rigidbody Rb { get; private set; }
 
-    public Sprite background;
+    public Sprite background1;
+    public Sprite background2;
     public GameObject EnemyPlayer;
 
     public GameObject[] UIEfects;

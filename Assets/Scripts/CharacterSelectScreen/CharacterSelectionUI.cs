@@ -179,12 +179,12 @@ public class CharacterSelectionUI : MonoBehaviour
 
     public void ConfirmCharacterP1()
     {
-        if (!IsCharacterAvailable(p1CurrentIndex, 1))
+        /*if (!IsCharacterAvailable(p1CurrentIndex, 1))
         {
             p1ReadyButtonText.SetText("Preparandose...");
             Debug.Log("Ese personaje ya ha sido elegido por el jugador 2.");
             return;
-        }
+        }*/
 
         if (p1PressedId != -1)
         {
@@ -251,12 +251,12 @@ public class CharacterSelectionUI : MonoBehaviour
 
     public void ConfirmCharacterP2()
     {
-        if (!IsCharacterAvailable(p2CurrentIndex, 2))
+        /*if (!IsCharacterAvailable(p2CurrentIndex, 2))
         {
             p2ReadyButtonText.SetText("Preparandose...");
             Debug.Log("Ese personaje ya ha sido elegido por el jugador 1.");
             return;
-        }
+        }*/
 
         if (p2PressedId != -1)
         {
@@ -304,8 +304,7 @@ public class CharacterSelectionUI : MonoBehaviour
     private void CheckCanStart()
     {
         bool ready = p1PressedId != -1 &&
-                     p2PressedId != -1 &&
-                     p1PressedId != p2PressedId;
+                     p2PressedId != -1;
 
         startingMatch = ready;
     }
