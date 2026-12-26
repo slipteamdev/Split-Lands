@@ -18,6 +18,8 @@ public class WindRingSkill : Skill
     private Coroutine pullCoroutine;
     public override void Execute()
     {
+        this.GetComponent<AnimationManager>().SetBool("especial", true);
+
         if (pullCoroutine != null)
         {
             StopCoroutine(pullCoroutine);

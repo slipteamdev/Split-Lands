@@ -14,6 +14,7 @@ public class Splash : Skill
     }
     public override void Execute()
     {
+        this.GetComponent<AnimationManager>().SetTrigger("basico"); // pa la animacion
 
         Map.Draw(this.transform.localPosition, destruction, playerContext.Team, playerContext.Orientation);
         area.SetActive(true);

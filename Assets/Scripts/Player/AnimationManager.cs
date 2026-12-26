@@ -30,6 +30,10 @@ public class AnimationManager : MonoBehaviour
     {
         animator.SetTrigger(name);
     }
+    public void SetBool(string name, bool b)
+    {
+        animator.SetBool(name, b);
+    }
 
     private void UpdateVisualDirection()
     {

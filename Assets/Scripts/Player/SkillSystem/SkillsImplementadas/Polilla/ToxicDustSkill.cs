@@ -8,6 +8,8 @@ public class ToxicDustSkill : Skill
     [SerializeField] private float stunDurationMultiplier;
     public override void Execute()
     {
+        this.GetComponent<AnimationManager>().SetTrigger("ulti"); // pa la animacion
+
         PlayerContext other = playerContext.EnemyPlayer.GetComponent<PlayerContext>();
 
         other.ApplyMovementSpeedModifier(movementSpeedMultiplier, duration);
