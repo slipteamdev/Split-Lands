@@ -15,8 +15,8 @@ public class GameSettingsData
     public float baseSpawnIntervalSeconds = 4f; // 0 = Desactivado
 
     [Header("Objetos")]
-    public TierWeights rarityWeights = TierWeights.Standard;
-    public TypeWeights categoryWeights = TypeWeights.Default;
+    public TierWeights tierWeights = TierWeights.Standard;
+    public TypeWeights typeWeights = TypeWeights.Default;
     public bool useAllItemsWhenListEmpty = true;
     public List<GameObject> allowedItemPrefabs = new();
 
