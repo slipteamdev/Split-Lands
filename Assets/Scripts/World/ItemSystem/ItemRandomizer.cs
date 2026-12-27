@@ -217,7 +217,18 @@ public class ItemRandomizer : MonoBehaviour
         if (tempValidTypes.Count == 0)
         {
             Debug.LogWarning("[ItemRandomizer] No hay ningun prefab que cumpla la combinacion de filtros solicitada.");
-            return GetRandomItemPrefab(); // Devuelve objeto aleatorio sin filtros en ese caso
+
+            if (allowedTiers.Length == 1 && allowedTiers[0] == ItemTier.Rare)
+            {
+                return GetRandomItemPrefab(allowedTypes, new ItemTier[] { ItemTier.Uncommon });
+
+            }
+            else if (allowedTiers.Length == 1 && allowedTiers[0] == ItemTier.Common)
+            {
+                return GetRandomItemPrefab(allowedTypes, new ItemTier[] { ItemTier.Uncommon });
+
+            }
+            else return GetRandomItemPrefab(); // Devuelve objeto aleatorio sin filtros en ese caso
         }
 
         // Se elige una categoria de entre las permitidas

@@ -1074,11 +1074,11 @@ MonoBehaviour:
     animalBoostTiming: 2
     animalSpawnBoostPercent: 60
     baseSpawnIntervalSeconds: 4
-    rarityWeights:
+    tierWeights:
       common: 50
       uncommon: 35
       rare: 15
-    categoryWeights:
+    typeWeights:
       draw: 30
       damage: 28
       buff: 20
@@ -1104,8 +1104,8 @@ MonoBehaviour:
     - {fileID: 81023399797005958, guid: c98e74be83715f64eab8b9bf3263874b, type: 3}
     - {fileID: 8415346908150106851, guid: 23092142d89b0da4f874ee5a22a45533, type: 3}
     - {fileID: 4426504170105392227, guid: ee94053d6730bc94983f8e287d411b47, type: 3}
-    - {fileID: 5353632618127704417, guid: 83b8a287472d54f4fb680b9794dbdd1b, type: 3}
     - {fileID: 189175159492077139, guid: e9ea8d714aa8bca4ca3eb2f3c9126441, type: 3}
+    - {fileID: 5353632618127704417, guid: 83b8a287472d54f4fb680b9794dbdd1b, type: 3}
     - {fileID: 7746478453934550715, guid: 04c7dce142240da4390093269a976a50, type: 3}
     cooldownRubberBand:
       enabled: 1
