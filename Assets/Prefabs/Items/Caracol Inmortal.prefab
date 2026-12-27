@@ -95,7 +95,7 @@ MonoBehaviour:
   type: 1
   tier: 2
   playerContext: {fileID: 0}
-  lifetime: 35
+  lifetime: 30
   stunTime: 8
 --- !u!114 &2497875874256091071
 MonoBehaviour:
@@ -109,7 +109,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bf40eadfc40f4b40af25ada22ad780d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalMovement
-  speed: 2.2
+  speed: 2
   atraccionForce: 3
   moving: 1
   dieWhenObjetive: 0
