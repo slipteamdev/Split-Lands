@@ -674,7 +674,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Splash
   skillName: Splash
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: cbd049fa454523241a6e3ec267f3984a, type: 3}
   baseCooldown: 1.4
   type: 0
   currentCooldown: 0
@@ -693,7 +693,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DebuffRingSkill
   skillName: Debuff Ring
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: a7555a23c92ca1d4abefa7afd00f56aa, type: 3}
   baseCooldown: 13
   type: 1
   currentCooldown: 0
@@ -714,7 +714,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToxicDustSkill
   skillName: Toxic Dust
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: cfb359d5f30d8dd4f83e88a3c0288610, type: 3}
   baseCooldown: 42
   type: 2
   currentCooldown: 0
