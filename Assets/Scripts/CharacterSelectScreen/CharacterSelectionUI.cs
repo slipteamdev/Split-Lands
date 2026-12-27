@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 public class CharacterSelectionUI : MonoBehaviour
 {
@@ -50,6 +51,16 @@ public class CharacterSelectionUI : MonoBehaviour
     private int p1CurrentIndex = 0;
     private int p2CurrentIndex = 0;
 
+    public int P1CurrentIndex => p1CurrentIndex;
+    public int P2CurrentIndex => p2CurrentIndex;
+
+    public string GetControlScheme(int player)
+    {
+        return player == 1
+            ? p1Input.currentControlScheme
+            : p2Input.currentControlScheme;
+    }
+
     // -1 indica que el jugador aun no ha elegido
     private int p1PressedId = -1;
     private int p2PressedId = -1;
@@ -65,6 +76,8 @@ public class CharacterSelectionUI : MonoBehaviour
     {
         SceneManager.LoadScene(sceneName);
     }
+
+
 
     private void Start()
     {
@@ -107,9 +120,9 @@ public class CharacterSelectionUI : MonoBehaviour
     {
         if (input.currentControlScheme == "WASD")
         {
-            leftButton.SetText("(A)");
-            rightButton.SetText("(D)");
-            confirmButton.SetText("(F)");
+            leftButton.SetText("[A]");
+            rightButton.SetText("[D]");
+            confirmButton.SetText("[F]");
 
             leftButton.fontSize = 51;
             rightButton.fontSize = 51;
@@ -119,7 +132,7 @@ public class CharacterSelectionUI : MonoBehaviour
         {
             leftButton.SetText("Flecha\nIzq.");
             rightButton.SetText("Flecha\nDer.");
-            confirmButton.SetText("(Ñ)");
+            confirmButton.SetText("[Ñ]");
 
             leftButton.fontSize = 26.4f;
             rightButton.fontSize = 26.4f;
@@ -136,6 +149,7 @@ public class CharacterSelectionUI : MonoBehaviour
             confirmButton.fontSize = 26.4f;
         }
     }
+
 
     //Jugador 1
     public void ChangeCharacterP1(InputAction.CallbackContext context)
@@ -392,6 +406,7 @@ public class CharacterSelectionUI : MonoBehaviour
 
         image.localScale = originalScale;
     }
+
 
 
 

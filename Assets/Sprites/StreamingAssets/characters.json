@@ -1,0 +1,113 @@
+
+{
+  "characters": [
+    {
+      "id": 0,
+      "name": "ROBIN",
+      "skills": [
+        {
+          "name": "HABILIDAD BÁSICA - SLASH",
+          "keyboardWASD": "TECLA [F]",
+          "keyboardArrows": "TECLA [Ñ]",
+          "gamepad": "Botón izquierdo",
+          "video": "Videos/Personaje1_Skill1.mp4"
+        },
+        {
+          "name": "HABILIDAD ESPECIAL - DASH ATTACK",
+          "keyboardWASD": "TECLA [G]",
+          "keyboardArrows": "TECLA [L]",
+          "gamepad": "Botón inferior",
+          "video": "Videos/Personaje1_Skill2.mp4"
+        },
+        {
+          "name": "HABILIDAD DEFINITIVA - BERSERKER",
+          "keyboardWASD": "TECLA [H]",
+          "keyboardArrows": "TECLA [K]",
+          "gamepad": "Botón superior",
+          "video": "Videos/Personaje1_Skill3.mp4"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "BUBBLE",
+      "skills": [
+        {
+          "name": "ABILIDAD BÁSICA - WATER GUN",
+          "keyboardWASD": "TECLA [F]",
+          "keyboardArrows": "TECLA [Ñ]",
+          "gamepad": "Botón izquierdo",
+          "video": "Videos/Personaje2_Skill1.mp4"
+        },
+        {
+          "name": "HABILIDAD ESPECIAL - BOOMERANG",
+          "keyboardWASD": "TECLA [G]",
+          "keyboardArrows": "TECLA [L]",
+          "gamepad": "Botón inferior",
+          "video": "Videos/Personaje2_Skill2.mp4"
+        },
+        {
+          "name": "HABILIDAD DEFINITIVA - WHIRLPOOL",
+          "keyboardWASD": "TECLA [H]",
+          "keyboardArrows": "TECLA [K]",
+          "gamepad": "Botón superior",
+          "video": "Videos/Personaje2_Skill3.mp4"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "TUQI",
+      "skills": [
+        {
+          "name": "HABILIDAD BÁSICA - WING ATTACK",
+          "keyboardWASD": "TECLA [F]",
+          "keyboardArrows": "TECLA [Ñ]",
+          "gamepad": "Botón izquierdo",
+          "video": "Videos/Personaje3_Skill1.mp4"
+        },
+        {
+          "name": "HABILIDAD ESPECIAL - WIND RING",
+          "keyboardWASD": "TECLA [G]",
+          "keyboardArrows": "TECLA [L]",
+          "gamepad": "Botón inferior",
+          "video": "Videos/Personaje3_Skill2.mp4"
+        },
+        {
+          "name": "HABILIDAD DEFINITIVA - WIND GENERATOR",
+          "keyboardWASD": "TECLA [H]",
+          "keyboardArrows": "TECLA [K]",
+          "gamepad": "Botón superior",
+          "video": "Videos/Personaje3_Skill3.mp4"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "FLUFLU",
+      "skills": [
+        {
+          "name": "ABILIDAD BÁSICA - SPLASH",
+          "keyboardWASD": "TECLA [F]",
+          "keyboardArrows": "TECLA [Ñ]",
+          "gamepad": "Botón izquierdo",
+          "video": "Videos/Personaje4_Skill1.mp4"
+        },
+        {
+          "name": "HABILIDAD ESPECIAL - DEBUFF RING",
+          "keyboardWASD": "TECLA [G]",
+          "keyboardArrows": "TECLA [L]",
+          "gamepad": "Botón inferior",
+          "video": "Videos/Personaje4_Skill2.mp4"
+        },
+        {
+          "name": "HABILIDAD DEFINITIVA - TOXIC DUST",
+          "keyboardWASD": "TECLA [H]",
+          "keyboardArrows": "TECLA [K]",
+          "gamepad": "Botón superior",
+          "video": "Videos/Personaje4_Skill3.mp4"
+        }
+      ]
+    }
+  ]
+}
