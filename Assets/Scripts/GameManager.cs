@@ -8,20 +8,38 @@ public class GameManager : MonoBehaviour
     [SerializeField] private AnimalSpawner animalSpawner;
     [SerializeField] private CooldownSpeedAdjuster cooldownSpeedAdjuster;
 
-    [SerializeField] private float increasedSpawnSpeedThreshold = 60f;
-    [SerializeField] private float spawnSpeedBonus = 1f;
+    [SerializeField] private AnimalSpawnBoostTiming increasedSpawnSpeedThreshold = AnimalSpawnBoostTiming.LastThird;
+    [SerializeField] private float spawnSpeedBonus = 60f;
 
     private PlayerContext player1;
     private PlayerContext player2;
 
     private float progress;
 
+    private float actualThreshold;
     private bool speedIncreased = false;
 
-    public void Init(GameObject p1, GameObject p2)
+    public void Init(GameObject p1, GameObject p2, GameSettingsData settings)
     {
         player1 = p1.GetComponent<PlayerContext>();
         player2 = p2.GetComponent<PlayerContext>();
+
+        increasedSpawnSpeedThreshold = settings.animalBoostTiming;
+        spawnSpeedBonus = settings.animalSpawnBoostPercent;
+
+        switch (increasedSpawnSpeedThreshold)
+        {
+            case AnimalSpawnBoostTiming.Never:
+                actualThreshold = 0f;
+                break;
+
+            case AnimalSpawnBoostTiming.HalfTime:
+                actualThreshold = settings.matchDurationSeconds / 2;
+                break;
+            case AnimalSpawnBoostTiming.LastThird:
+                actualThreshold += settings.matchDurationSeconds / 3;
+                break;
+        }
     }
 
     // Update is called once per frame
@@ -37,7 +55,7 @@ public class GameManager : MonoBehaviour
         {
             EndGameWithWinner();
         }
-        if (Timer.remainingTime <= increasedSpawnSpeedThreshold && speedIncreased == false)
+        if (Timer.remainingTime <= actualThreshold && speedIncreased == false)
         {
             IncreaseSpawnSpeed();
         }

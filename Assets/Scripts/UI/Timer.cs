@@ -27,6 +27,14 @@ public class Timer : MonoBehaviour
         running = true;
         warningCountdown = false;
     }
+
+    public void Init(float time)
+    {
+        baseTime = time;
+        remainingTime = time;
+        running = true;
+        warningCountdown = false;
+    }
     // Update is called once per frame
     void Update()
     {

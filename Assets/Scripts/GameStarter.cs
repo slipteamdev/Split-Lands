@@ -6,6 +6,7 @@ public class GameStarter : MonoBehaviour
     [SerializeField] private UIManager UIManager;
     [SerializeField] private PauseManager pauseManager;
     [SerializeField] private GameManager gameManager;
+    [SerializeField] private AnimalSpawner animalSpawner;
 
     [SerializeField] private Transform[] spawnPoints;
     [SerializeField] private Canvas canvas;
@@ -24,6 +25,8 @@ public class GameStarter : MonoBehaviour
             // TODO: Annadir inicializacion por defecto
             return;
         }
+
+        GameSettingsData settings = GameSettingsManager.Instance.Current;
 
         // Coge las elecciones de jugador desde la instancia
         var players = GameData.Instance.PlayersData;
@@ -78,14 +81,22 @@ public class GameStarter : MonoBehaviour
         // Asignamos input
         PlayerInputManagerInitialicer.Init(playerList[0], playerList[1]);
 
+
+        // Pasamos al animal Spawner la velocidad base
+        animalSpawner.Init(settings.baseSpawnIntervalSeconds);
+
+        // Iniciar el Timer con el tiempo correcto
+        Timer.Instance.Init(settings.matchDurationSeconds);
+
         // Referencia para GameManager
-        gameManager.Init(playerList[0], playerList[1]);
+        gameManager.Init(playerList[0], playerList[1], settings);
 
         // Referencia para la pausa
         pauseManager.init(playerList[0], playerList[1]);
 
+        bool sameChar = (players[0].characterId == players[1].characterId);
         // Inicializamos la UI
-        UIManager.Init(playerList[0], playerList[1]);
+        UIManager.Init(playerList[0], playerList[1], sameChar);
 
     }
 }

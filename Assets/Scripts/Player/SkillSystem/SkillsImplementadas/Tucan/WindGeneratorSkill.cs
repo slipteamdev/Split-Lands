@@ -4,6 +4,8 @@ public class WindGeneratorSkill : Skill
     [SerializeField] private ItemTier[] itemTiersToGenerate;
     [SerializeField] private float spawnRadius = 5f;
 
+    [SerializeField] private GameObject[] fallbackItems;
+
     public override void Execute()
     {
         if (itemTiersToGenerate == null || itemTiersToGenerate.Length == 0) return;
@@ -17,7 +19,10 @@ public class WindGeneratorSkill : Skill
             float finalAngle = baseAngle + charAngle;
             tierFilter[0] = itemTiersToGenerate[i];
             Vector3 spawnPosition = new Vector3(transform.position.x + (spawnRadius * Mathf.Cos(finalAngle)), transform.position.y + (spawnRadius * Mathf.Sin(finalAngle)), transform.position.z);
-            ItemsManager.SpawnRandomItem(spawnPosition, Quaternion.identity, playerContext.canvas.transform, allowedTiers: tierFilter);
+            if (ItemsManager.SpawnRandomItem(spawnPosition, Quaternion.identity, playerContext.canvas.transform, allowedTiers: tierFilter) == false)
+            {
+                ItemsManager.SpawnItem(spawnPosition, Quaternion.identity, playerContext.canvas.transform, fallbackItems[i]);
+            }
         }
     }
 }

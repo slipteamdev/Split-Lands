@@ -45,6 +45,16 @@ public class ItemsManager : MonoBehaviour
         return obj;
     }
 
+    public static GameObject SpawnItem(Vector3 position, Quaternion rotation, Transform parent, GameObject prefab)
+    {
+        if (prefab.GetComponent<Item>() == null) return null;
+
+        GameObject obj = Instantiate(prefab, position, rotation, parent);
+        AddObject(obj);
+
+        return obj;
+    }
+
 
     public static void AddObject(GameObject obj)
     {

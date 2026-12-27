@@ -17,8 +17,14 @@ public class AnimalSpawner : MonoBehaviour
     public float tiempoEntreSpawns = 4f;
     public float margenDeDesviacion = 0.75f;
 
+    [SerializeField] GameObject fallBackItem;
+
     private float tiempoReal;
 
+    public void Init(float baseTime)
+    {
+        tiempoEntreSpawns = baseTime;
+    }
 
     public static void AddPeste(GameObject obj)
     {
@@ -46,7 +52,7 @@ public class AnimalSpawner : MonoBehaviour
     }
     public void IncreaseSpawnSpeed(float t)
     {
-        tiempoEntreSpawns = Mathf.Max(0.01f, (tiempoEntreSpawns - t));
+        tiempoEntreSpawns /= 1f + (t / 100);
     }
     private void Start()
     {
@@ -54,7 +60,7 @@ public class AnimalSpawner : MonoBehaviour
         allAnimals = new List<GameObject>();
         liras = new List<GameObject>();
         pestes = new List<GameObject>();
-    StartCoroutine(SpawnLoop());
+        StartCoroutine(SpawnLoop());
     }
 
     IEnumerator SpawnLoop()
@@ -101,7 +107,11 @@ public class AnimalSpawner : MonoBehaviour
 
         punto = animal.transform.GetChild(0).transform;
         ItemsManager.SpawnRandomItem(punto.position, punto.rotation, animal.transform);
-
+        /*if (ItemsManager.SpawnRandomItem(punto.position, punto.rotation, animal.transform) == false)
+        {
+            ItemsManager.SpawnItem(punto.position, punto.rotation, animal.transform, fallBackItem);
+        }
+        */
         // queda fijar su rumbo y que lleve un objeto aleatorio de la lista
         // y tambien que vaya actualizando la lista de objetos y mierdas de esas
 

@@ -15,7 +15,7 @@ public class UIManager : MonoBehaviour
     private Skill[] player1Skills;
     private Skill[] player2Skills;
 
-    public void Init(GameObject player1Obj, GameObject player2Obj)
+    public void Init(GameObject player1Obj, GameObject player2Obj, bool sameChar)
     {
         // Le pedimos al SkillManager la referencia a sus habilidades
         player1Skills = (player1Obj.GetComponent<SkillManager>()).GetSkills();
@@ -23,7 +23,15 @@ public class UIManager : MonoBehaviour
 
         // Asigna el fondo de cada jugador al que le corresponde
         backgrounds[0].sprite = (player1Obj.GetComponent<PlayerContext>()).background1;
-        backgrounds[1].sprite = (player2Obj.GetComponent<PlayerContext>()).background2;
+        if (sameChar)
+        {
+            backgrounds[1].sprite = (player2Obj.GetComponent<PlayerContext>()).background2;
+        }
+        else
+        {
+            backgrounds[1].sprite = (player2Obj.GetComponent<PlayerContext>()).background1;
+        }
+
 
         // Este bucle asigna los iconos a las habilidades
         for (int i = 0; i < player1Skills.Length; i++)

@@ -433,6 +433,11 @@ MonoBehaviour:
   currentCooldown: 0
   itemTiersToGenerate: 02000000000000000100000000000000
   spawnRadius: 2
+  fallbackItems:
+  - {fileID: 7032612571649455917, guid: 04df546c4bcaaae4d91c112eae6d25f3, type: 3}
+  - {fileID: 2533459818770220003, guid: 1112a3889d3e34e4e982ca787c3826eb, type: 3}
+  - {fileID: 738218391091034973, guid: 743ec6df3c5938944821e7a96d5a582f, type: 3}
+  - {fileID: 1009137478363896070, guid: 05fdb0722a8982e4991f5df276122458, type: 3}
 --- !u!1 &809310908199906980
 GameObject:
   m_ObjectHideFlags: 0
