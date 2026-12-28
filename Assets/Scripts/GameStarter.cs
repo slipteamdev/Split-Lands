@@ -16,6 +16,7 @@ public class GameStarter : MonoBehaviour
     [SerializeField] private GameObject[] player1EfectsIcons;
     [SerializeField] private GameObject[] player2EfectsIcons;
     [SerializeField] private GameObject[] tormentas;
+    [SerializeField] private GameObject[] triangulos;
 
     private List<GameObject> playerList = new List<GameObject>();
 
@@ -72,6 +73,9 @@ public class GameStarter : MonoBehaviour
 
         playerList[0].GetComponent<PlayerContext>().SetOrientation(new Vector2(1, 0));
         playerList[1].GetComponent<PlayerContext>().SetOrientation(new Vector2(-1, 0));
+
+        playerList[0].GetComponent<PlayerContext>().triangle = triangulos[0];
+        playerList[1].GetComponent<PlayerContext>().triangle = triangulos[1];
 
         playerList[0].GetComponent<PlayerContext>().UIEfects = player1EfectsIcons;
         playerList[1].GetComponent<PlayerContext>().UIEfects = player2EfectsIcons;

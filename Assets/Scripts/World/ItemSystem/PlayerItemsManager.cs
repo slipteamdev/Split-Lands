@@ -21,7 +21,7 @@ public class PlayerItemsManager : MonoBehaviour
     {
         return (playerItem != null);
     }
-    public bool ItemInReach()
+    public bool ItemInReach(GameObject triangle)
     {
         Vector2 posicionJugador;
         RectTransformUtility.ScreenPointToLocalPointInRectangle( // HAY QUE PONER ESTA MIERDA PORQUE SINO NO COMPARA BIEN LAS POSICIONES
@@ -30,7 +30,7 @@ public class PlayerItemsManager : MonoBehaviour
             null,
             out posicionJugador
         );
-        return ItemNear(posicionJugador, minDistance);
+        return ItemNear(posicionJugador, minDistance, triangle);
     }
 
     public void BasicPressed()
