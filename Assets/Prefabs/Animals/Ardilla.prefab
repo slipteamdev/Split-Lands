@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5475461847324080063}
   - component: {fileID: 8167881688445625855}
   - component: {fileID: 6996011606917040559}
+  - component: {fileID: -8447443472252293948}
   m_Layer: 5
   m_Name: Ardilla
   m_TagString: Untagged
@@ -90,7 +91,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bf40eadfc40f4b40af25ada22ad780d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalMovement
-  speed: 7
+  speed: 8
   atraccionForce: 3
   moving: 1
   dieWhenObjetive: 1
@@ -116,6 +117,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-8447443472252293948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3490486060001145251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc2193c8a692f664993429b1bdc0c85e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalItemSpawnInfo
+  spawnItem: 1
+  tiers: 0100000002000000
 --- !u!1 &5917272779212173404
 GameObject:
   m_ObjectHideFlags: 0

@@ -106,7 +106,12 @@ public class AnimalSpawner : MonoBehaviour
         animal.GetComponent<AnimalMovement>().AssignObjetive(puntosSpawn[numObjetive].position);
 
         punto = animal.transform.GetChild(0).transform;
-        ItemsManager.SpawnRandomItem(punto.position, punto.rotation, animal.transform);
+        AnimalItemSpawnInfo itemInfo = animal.GetComponent<AnimalItemSpawnInfo>();
+        if (itemInfo != null && itemInfo.spawnItem)
+        {
+            ItemsManager.SpawnRandomItem(punto.position, punto.rotation, animal.transform, allowedTiers: itemInfo.tiers);
+        }
+
         /*if (ItemsManager.SpawnRandomItem(punto.position, punto.rotation, animal.transform) == false)
         {
             ItemsManager.SpawnItem(punto.position, punto.rotation, animal.transform, fallBackItem);
