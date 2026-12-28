@@ -578,6 +578,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerContext
   team: 0
+  altColor: 0
   orientation: {x: 1, y: 0}
   background1: {fileID: 21300000, guid: 8dede1e25b5e8e94dba115bb11d407d9, type: 3}
   background2: {fileID: 21300000, guid: 8dede1e25b5e8e94dba115bb11d407d9, type: 3}
@@ -586,6 +587,7 @@ MonoBehaviour:
   tormenta:
   - {fileID: 0}
   - {fileID: 0}
+  triangle: {fileID: 0}
   MapCooldownMultiplier: 1
   <StunDurationMultiplier>k__BackingField: 1.1
 --- !u!114 &7417975096859843874
@@ -603,6 +605,7 @@ MonoBehaviour:
   playerContext: {fileID: 7993438496618186210}
   animator: {fileID: 2549272794612074177}
   rectTransform: {fileID: 304891514819290660}
+  altColorController: {fileID: 22100000, guid: 2c4eb7c48ff21c44689668d825e1ba2c, type: 2}
 --- !u!114 &8420117364949232717
 MonoBehaviour:
   m_ObjectHideFlags: 0

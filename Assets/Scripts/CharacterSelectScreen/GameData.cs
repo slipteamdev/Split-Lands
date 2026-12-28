@@ -8,6 +8,7 @@ public struct PlayerSelectionData
     public int playerIndex;
     public int characterId;
     public Map.Team team;
+    public bool altColor;
 }
 public class GameData : MonoBehaviour
 {

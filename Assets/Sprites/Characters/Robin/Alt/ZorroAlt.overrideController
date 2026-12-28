@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ZorroAlt
+  m_Controller: {fileID: 9100000, guid: be08aac1e8d04614baa7f649d409c30c, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 02838164c0c36444892a3762aad0273d, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 993cd25eb05014b4bb5eea3f5f9c73c9, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: eceec111619ae004b80e1b3f302a2c0d, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 2b02dd2b3474900468dc345880f1e8a6, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 3166ee1eecdb6f64bae3d432a7cd5ae5, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: f7dcae85c6853894fbd0a65ca75712e8, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 380a66db2c87b9140b12e127083ba1d1, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9ba2962a44a30fa499c0b5ada394915a, type: 2}

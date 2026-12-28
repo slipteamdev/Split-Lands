@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: TucanAlt
+  m_Controller: {fileID: 9100000, guid: 69e90ec56b21fc747bb67ea260a94819, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 31aea29524443df48a6e481064b05ad2, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: fc8c7d60e1877da4fba9ad390fca0808, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 5d91c3e598ea1ac459acce8e8bebc01a, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 41fe4ad74c77bc6439af3c16d81d7b89, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: b4a986f4ae87bd54d9cd6eb3459ac233, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e9c0767619f202e49acf3f8ea053adfd, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 327805f8c19b8b34ca1dabe1536dc707, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: da40dbb4752d1a947855c19682eb720c, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 9e481ece51858a046a47da40d6610c07, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 8a1b2c0d4f51e40479767d7b3951f8f0, type: 2}

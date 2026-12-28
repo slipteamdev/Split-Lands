@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AjoloteAlt
+  m_Controller: {fileID: 9100000, guid: 417839a1bfa0c8b458adeb352cd39167, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 42300feb75fd10f40a6a9d307c919211, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 95029acf1d32c5e45945eb8a0f1b409f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 6b356802d2ef791458ad3ab2936e0727, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6d28a1687c32757449a4308db16d8359, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: f76a1dedd24cff748a4434fc86e1d12f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 8e1e7a0a5e6b2ad4cb489e1434c2c354, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: df52684276038024c9cd701d918ca1e1, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 7b61870fc6e59774e9a0337aea0c75db, type: 2}

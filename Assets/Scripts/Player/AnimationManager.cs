@@ -7,11 +7,14 @@ public class AnimationManager : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private RectTransform rectTransform;
 
+    [SerializeField] private AnimatorOverrideController altColorController;
+
     private float originalScale;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         originalScale = rectTransform.localScale.x;
+        if (playerContext.altColor) UseAlternateColor();
     }
 
     // Update is called once per frame
@@ -19,6 +22,11 @@ public class AnimationManager : MonoBehaviour
     {
         UpdateMovementAnimation();
         UpdateVisualDirection();
+    }
+
+    public void UseAlternateColor()
+    {
+        animator.runtimeAnimatorController = altColorController;
     }
     private void UpdateMovementAnimation()
     {

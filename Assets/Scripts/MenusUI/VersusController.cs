@@ -1,15 +1,16 @@
 
-using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
-using UnityEngine.SceneManagement;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class VersusController : MonoBehaviour
 {
     [Header("Personajes")]
     [SerializeField] private Sprite[] characterSprites;
+    [SerializeField] private Sprite[] altCharacterSprites;
     [SerializeField] private string[] characterNames;
 
     [Header("Jugador 1")]
@@ -50,6 +51,7 @@ public class VersusController : MonoBehaviour
         foreach (PlayerSelectionData player in players)
         {
             int id = player.characterId;
+            bool alt = player.altColor;
 
             if (id < 0 || id >= characterSprites.Length ||
                 id >= characterNames.Length)
@@ -60,13 +62,13 @@ public class VersusController : MonoBehaviour
 
             if (player.playerIndex == 0)
             {
-                p1CharacterImage.sprite = characterSprites[id];
+                p1CharacterImage.sprite = (alt) ? altCharacterSprites[id] : characterSprites[id];
                 p1CharacterImage.preserveAspect = true;
                 p1CharacterName.text = characterNames[id];
             }
             else if (player.playerIndex == 1)
             {
-                p2CharacterImage.sprite = characterSprites[id];
+                p2CharacterImage.sprite = (alt) ? altCharacterSprites[id] : characterSprites[id];
                 p2CharacterImage.preserveAspect = true;
                 p2CharacterName.text = characterNames[id];
             }
