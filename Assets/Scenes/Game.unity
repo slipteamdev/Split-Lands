@@ -3100,11 +3100,11 @@ MonoBehaviour:
     animalBoostTiming: 2
     animalSpawnBoostPercent: 60
     baseSpawnIntervalSeconds: 4
-    rarityWeights:
+    tierWeights:
       common: 50
       uncommon: 35
       rare: 15
-    categoryWeights:
+    typeWeights:
       draw: 30
       damage: 28
       buff: 20
@@ -4558,6 +4558,8 @@ MonoBehaviour:
   pauseManager: {fileID: 1460354619}
   gameManager: {fileID: 2070141379}
   animalSpawner: {fileID: 1174899952}
+  itemRandomizer: {fileID: 1426761260}
+  cooldownSpeedAdjuster: {fileID: 2070141381}
   spawnPoints:
   - {fileID: 1510270018}
   - {fileID: 1784010789}
@@ -4823,6 +4825,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalSpawner
   animals:
   - {fileID: 3706450412600076074, guid: a2e6aebf4ed3b914bba000d3cf8cd156, type: 3}
+  - {fileID: 3490486060001145251, guid: ac129cceefa7f7945b6757fc98012bb5, type: 3}
   puntosSpawn:
   - {fileID: 597928323}
   - {fileID: 1369531147}
@@ -7686,8 +7689,8 @@ MonoBehaviour:
   endGameThreshold: 0.9
   animalSpawner: {fileID: 1174899952}
   cooldownSpeedAdjuster: {fileID: 2070141381}
-  increasedSpawnSpeedThreshold: 60
-  spawnSpeedBonus: 1.5
+  increasedSpawnSpeedThreshold: 2
+  spawnSpeedBonus: 60
 --- !u!4 &2070141380
 Transform:
   m_ObjectHideFlags: 0
@@ -7715,10 +7718,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9a2cd8fce7471d4b91d5e287e4dabce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CooldownSpeedAdjuster
-  loosingThreshold: 0.5
+  losingThreshold: 0.5
   winningThreshold: 0.7
-  loosingMultiplier: 1
+  losingMultiplier: 1
   winningMultiplier: 2
+  enable: 1
 --- !u!1 &2081279409
 GameObject:
   m_ObjectHideFlags: 0

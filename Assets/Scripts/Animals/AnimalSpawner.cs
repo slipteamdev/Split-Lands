@@ -1,15 +1,26 @@
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
+
 
 public class AnimalSpawner : MonoBehaviour
 {
+    [Serializable]
+    public struct AnimalSpawnPrefab
+    {
+        public GameObject prefab;
+        [Range(0f, 100f)] public float weight;
+    }
+
+
     public static List<GameObject> allAnimals = new List<GameObject>();
     public static List<GameObject> liras;
     public static List<GameObject> pestes;
 
-    public List<GameObject> animals = new List<GameObject>();
+    public List<AnimalSpawnPrefab> animals = new List<AnimalSpawnPrefab>();
     public List<Transform> puntosSpawn = new List<Transform>();
 
     private static GameObject animalsParent;
@@ -80,7 +91,7 @@ public class AnimalSpawner : MonoBehaviour
             return;
 
 
-        GameObject animalPrefab = animals[Random.Range(0, animals.Count)]; //elige un animal aleatorio
+        GameObject animalPrefab = GetRandomAnimalPrefab(); //elige un animal aleatorio
 
         int numPunto;
         int numObjetive;
@@ -106,7 +117,12 @@ public class AnimalSpawner : MonoBehaviour
         animal.GetComponent<AnimalMovement>().AssignObjetive(puntosSpawn[numObjetive].position);
 
         punto = animal.transform.GetChild(0).transform;
-        ItemsManager.SpawnRandomItem(punto.position, punto.rotation, animal.transform);
+        AnimalItemSpawnInfo itemInfo = animal.GetComponent<AnimalItemSpawnInfo>();
+        if (itemInfo != null && itemInfo.spawnItem)
+        {
+            ItemsManager.SpawnRandomItem(punto.position, punto.rotation, animal.transform, allowedTiers: itemInfo.tiers);
+        }
+
         /*if (ItemsManager.SpawnRandomItem(punto.position, punto.rotation, animal.transform) == false)
         {
             ItemsManager.SpawnItem(punto.position, punto.rotation, animal.transform, fallBackItem);
@@ -123,6 +139,32 @@ public class AnimalSpawner : MonoBehaviour
         GameObject animal = Instantiate(animalPrefab, punto.position, punto.rotation, animalsParent.transform);
         AddAnimal(animal);
         return animal;
+    }
+
+    private GameObject GetRandomAnimalPrefab()
+    {
+        float totalWeight = 0f;
+
+        for (int i = 0; i < animals.Count; i++)
+        {
+            totalWeight += animals[i].weight;
+        }
+
+        float roll = Random.Range(0f, totalWeight);
+        float sum = 0f;
+
+        for (int i = 0; i < animals.Count; i++)
+        {
+            AnimalSpawnPrefab entry = animals[i];
+            if (entry.prefab == null || entry.weight <= 0f) continue;
+
+            sum += entry.weight;
+            if (roll < sum)
+            {
+                return entry.prefab;
+            }
+        }
+        return null;
     }
 
 

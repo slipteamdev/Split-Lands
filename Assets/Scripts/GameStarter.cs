@@ -7,6 +7,8 @@ public class GameStarter : MonoBehaviour
     [SerializeField] private PauseManager pauseManager;
     [SerializeField] private GameManager gameManager;
     [SerializeField] private AnimalSpawner animalSpawner;
+    [SerializeField] private ItemRandomizer itemRandomizer;
+    [SerializeField] private CooldownSpeedAdjuster cooldownSpeedAdjuster;
 
     [SerializeField] private Transform[] spawnPoints;
     [SerializeField] private Canvas canvas;
@@ -81,6 +83,11 @@ public class GameStarter : MonoBehaviour
         // Asignamos input
         PlayerInputManagerInitialicer.Init(playerList[0], playerList[1]);
 
+        // Pasamos la configuracion del ajuste de cooldown
+        cooldownSpeedAdjuster.Init(settings);
+
+        // Pasamos la configuracion sobre los objetos
+        itemRandomizer.Init(settings);
 
         // Pasamos al animal Spawner la velocidad base
         animalSpawner.Init(settings.baseSpawnIntervalSeconds);

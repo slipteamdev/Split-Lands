@@ -68,9 +68,31 @@ public class ItemRandomizer : MonoBehaviour
     private readonly List<ItemType> tempValidTypes = new List<ItemType>();
     private readonly List<ItemTier> tempValidTiers = new List<ItemTier>();
 
+
+
+    public void Init(GameSettingsData setting)
+    {
+        itemPrefabs = setting.allowedItemPrefabs.ToArray();
+
+        typeProbabilities = new[]
+        {
+            new TypeWeight {type = ItemType.Draw, weight = setting.typeWeights.draw},
+            new TypeWeight {type = ItemType.Damage, weight = setting.typeWeights.damage},
+            new TypeWeight {type = ItemType.Buff, weight = setting.typeWeights.buff},
+            new TypeWeight {type = ItemType.Debuff, weight = setting.typeWeights.debuff},
+            new TypeWeight {type = ItemType.Other, weight = setting.typeWeights.other}
+        };
+
+        tierProbabilities = new[] {
+            new TierWeight {tier = ItemTier.Common, weight = setting.tierWeights.common},
+            new TierWeight {tier = ItemTier.Uncommon, weight = setting.tierWeights.uncommon},
+            new TierWeight {tier = ItemTier.Rare, weight = setting.tierWeights.rare}
+        };
+        BuildCache();
+    }
     private void Awake()
     {
-        BuildCache();
+        if (!isInitialized) BuildCache();
     }
 
     #region Inicializacion
@@ -195,7 +217,18 @@ public class ItemRandomizer : MonoBehaviour
         if (tempValidTypes.Count == 0)
         {
             Debug.LogWarning("[ItemRandomizer] No hay ningun prefab que cumpla la combinacion de filtros solicitada.");
-            return GetRandomItemPrefab(); // Devuelve objeto aleatorio sin filtros en ese caso
+
+            if (allowedTiers.Length == 1 && allowedTiers[0] == ItemTier.Rare)
+            {
+                return GetRandomItemPrefab(allowedTypes, new ItemTier[] { ItemTier.Uncommon });
+
+            }
+            else if (allowedTiers.Length == 1 && allowedTiers[0] == ItemTier.Common)
+            {
+                return GetRandomItemPrefab(allowedTypes, new ItemTier[] { ItemTier.Uncommon });
+
+            }
+            else return GetRandomItemPrefab(); // Devuelve objeto aleatorio sin filtros en ese caso
         }
 
         // Se elige una categoria de entre las permitidas
