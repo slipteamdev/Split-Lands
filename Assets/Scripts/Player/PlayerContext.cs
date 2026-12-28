@@ -18,6 +18,8 @@ public class PlayerContext : MonoBehaviour
     public GameObject[] UIEfects;
     public GameObject[] tormenta = new GameObject[2];
 
+    public GameObject triangle;
+
 
     public Canvas canvas { get; private set; }
     public float MapCooldownMultiplier = 1.0f;

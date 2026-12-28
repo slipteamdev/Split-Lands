@@ -79,7 +79,7 @@ public class ItemsManager : MonoBehaviour
         }
     }
 
-    public static bool ItemNear(Vector2 pos, float minDistance)
+    public static bool ItemNear(Vector2 pos, float minDistance, GameObject triangle)
     {
         GameObject nearest = null;
         float minDist = float.MaxValue;
@@ -100,6 +100,10 @@ public class ItemsManager : MonoBehaviour
 
             if (distance < minDist)
             {
+                triangle.SetActive(true);
+
+                // triangle.transform.localPosition = nearest.transform.localPosition;
+                triangle.transform.localPosition = posicionObjeto;
                 minDist = distance;
                 nearest = item;
             }
@@ -107,8 +111,11 @@ public class ItemsManager : MonoBehaviour
 
         if (nearest != null && minDist < minDistance)
         {
+
             return true;
         }
+
+        triangle.SetActive(false);
 
         return false;
     }
