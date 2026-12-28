@@ -522,12 +522,12 @@ TextureImporter:
       name: mierdecillas2_18
       rect:
         serializedVersion: 2
-        x: 722
-        y: 53
-        width: 684
-        height: 783
+        x: 2109
+        y: 29
+        width: 299
+        height: 341
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -536,6 +536,160 @@ TextureImporter:
       bones: []
       spriteID: 852d208f639df6d4ca38516881001c14
       internalID: -104030326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mierdecillas2_19
+      rect:
+        serializedVersion: 2
+        x: 1943
+        y: 975
+        width: 428
+        height: 429
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3a50078882b3da44933a5d3f7d3a091
+      internalID: -601264182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mierdecillas2_20
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 101
+        width: 60
+        height: 442
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7ed92fdb0465934aac5a6478aa018b9
+      internalID: -902967637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mierdecillas2_21
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 88
+        width: 60
+        height: 442
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a301abea2aa9e424b9080310235989df
+      internalID: 323443645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mierdecillas2_22
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 90
+        width: 60
+        height: 442
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1b8b6ca7624f504ab539f2b8adbfd1e
+      internalID: 1310767385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mierdecillas2_23
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 638
+        width: 217
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be83d5c834fe0d548a73c6281c74646f
+      internalID: 244981317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mierdecillas2_24
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 639
+        width: 217
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 893f0b34b408c93458b5ddc3e01f53e6
+      internalID: 387974436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mierdecillas2_25
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 639
+        width: 217
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2d57ddb8fa90204c8effc6a2ad6487b
+      internalID: -229666027
       vertices: []
       indices: 
       edges: []
@@ -567,7 +721,14 @@ TextureImporter:
       mierdecillas2_16: 1330632946
       mierdecillas2_17: -1109531558
       mierdecillas2_18: -104030326
+      mierdecillas2_19: -601264182
       mierdecillas2_2: 1021981177
+      mierdecillas2_20: -902967637
+      mierdecillas2_21: 323443645
+      mierdecillas2_22: 1310767385
+      mierdecillas2_23: 244981317
+      mierdecillas2_24: 387974436
+      mierdecillas2_25: -229666027
       mierdecillas2_3: 337533729
       mierdecillas2_4: 590342858
       mierdecillas2_5: 221714241
