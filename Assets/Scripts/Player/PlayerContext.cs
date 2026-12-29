@@ -5,6 +5,7 @@ public class PlayerContext : MonoBehaviour
 {
     [SerializeField] private Map.Team team;
     public Map.Team Team => team;
+    public bool altColor = false;
 
     public Vector2 orientation;
     public Vector2 Orientation => orientation;
@@ -35,10 +36,11 @@ public class PlayerContext : MonoBehaviour
         canvas = this.transform.GetComponentInParent<Canvas>();
     }
 
-    public void Init(Map.Team team, Vector2 orientation)
+    public void Init(Map.Team team, Vector2 orientation, bool altColor)
     {
         this.team = team;
         this.orientation = orientation;
+        this.altColor = altColor;
     }
 
 

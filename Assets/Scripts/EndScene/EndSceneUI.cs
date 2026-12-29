@@ -1,13 +1,13 @@
-
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class EndSceneUI : MonoBehaviour
 {
     [Header("Sprites de personajes")]
     [SerializeField] private Sprite[] characterSprites;
+    [SerializeField] private Sprite[] altCharacterSprites;
 
     [Header("GANADOR")]
     [SerializeField] private Image winnerImage;
@@ -57,15 +57,15 @@ public class EndSceneUI : MonoBehaviour
             $" {loserPercentage:F1}%";
 
         // Mostrar personajes
-        UpdateCharacterImage(winnerImage, winnerData.characterId);
-        UpdateCharacterImage(loserImage, loserData.characterId);
+        UpdateCharacterImage(winnerImage, winnerData.characterId, winnerData.altColor);
+        UpdateCharacterImage(loserImage, loserData.characterId, loserData.altColor);
     }
 
     public void ChangeScene(string sceneName)
     {
         SceneManager.LoadScene(sceneName);
     }
-    private void UpdateCharacterImage(Image image, int characterId)
+    private void UpdateCharacterImage(Image image, int characterId, bool altColor)
     {
         if (image == null) return;
 
@@ -75,7 +75,7 @@ public class EndSceneUI : MonoBehaviour
             return;
         }
 
-        image.sprite = characterSprites[characterId];
+        image.sprite = (altColor) ? altCharacterSprites[characterId] : characterSprites[characterId];
         image.preserveAspect = true;
     }
 }

@@ -51,7 +51,7 @@ public class GameStarter : MonoBehaviour
             PlayerContext context = playerObj.GetComponent<PlayerContext>();
             if (context != null)
             {
-                context.Init(data.team, Vector2.right);
+                context.Init(data.team, Vector2.right, data.altColor);
             }
 
             // Annadimos el gameobject a al lista para los siguientes pasos

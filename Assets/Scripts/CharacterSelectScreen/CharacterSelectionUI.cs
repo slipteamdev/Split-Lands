@@ -5,7 +5,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEngine.Video;
 
 public class CharacterSelectionUI : MonoBehaviour
 {
@@ -17,6 +16,7 @@ public class CharacterSelectionUI : MonoBehaviour
 
     //PJ
     [SerializeField] private Sprite[] characterSprites;
+    [SerializeField] private Sprite[] altCharacterSprites;
 
     //Jugador1
     [SerializeField] private Image p1CharacterImage;
@@ -51,8 +51,13 @@ public class CharacterSelectionUI : MonoBehaviour
     private int p1CurrentIndex = 0;
     private int p2CurrentIndex = 0;
 
+    private bool p1AltColor = false;
+    private bool p2AltColor = false;
+
     public int P1CurrentIndex => p1CurrentIndex;
     public int P2CurrentIndex => p2CurrentIndex;
+    public bool P1AltColor => p1AltColor;
+    public bool P2AltColor => p2AltColor;
 
     public string GetControlScheme(int player)
     {
@@ -90,8 +95,8 @@ public class CharacterSelectionUI : MonoBehaviour
 
 
         // Mostrar personajes iniciales
-        UpdateCharacterImage(p1CharacterImage, p1CurrentIndex);
-        UpdateCharacterImage(p2CharacterImage, p2CurrentIndex);
+        UpdateCharacterImage(p1CharacterImage, p1CurrentIndex, p2AltColor);
+        UpdateCharacterImage(p2CharacterImage, p2CurrentIndex, p2AltColor);
 
         SetInputText(p1Input, p1LeftButtonText, p1RightButtonText, p1ReadyText);
         SetInputText(p2Input, p2LeftButtonText, p2RightButtonText, p2ReadyText);
@@ -184,11 +189,19 @@ public class CharacterSelectionUI : MonoBehaviour
 
         yield return new WaitForSeconds(0.34f);
 
-        UpdateCharacterImage(p1CharacterImage, p1CurrentIndex);
+        p1AltColor = false;
+        UpdateCharacterImage(p1CharacterImage, p1CurrentIndex, p1AltColor);
 
         yield return new WaitForSeconds(0.69f);
 
         changingP1 = false;
+    }
+
+    public void ChangeColorP1()
+    {
+        if (changingP1) return;
+        p1AltColor = !p1AltColor;
+        UpdateCharacterImage(p1CharacterImage, p1CurrentIndex, p1AltColor);
     }
 
     public void ConfirmCharacterP1()
@@ -256,11 +269,19 @@ public class CharacterSelectionUI : MonoBehaviour
 
         yield return new WaitForSeconds(0.34f);
 
-        UpdateCharacterImage(p2CharacterImage, p2CurrentIndex);
+        p2AltColor = false;
+        UpdateCharacterImage(p2CharacterImage, p2CurrentIndex, p2AltColor);
 
         yield return new WaitForSeconds(0.69f);
 
         changingP2 = false;
+    }
+
+    public void ChangeColorP2()
+    {
+        if (changingP2) return;
+        p2AltColor = !p2AltColor;
+        UpdateCharacterImage(p2CharacterImage, p2CurrentIndex, p2AltColor);
     }
 
     public void ConfirmCharacterP2()
@@ -296,9 +317,9 @@ public class CharacterSelectionUI : MonoBehaviour
     }
 
     //Actualizar imágenes PJ
-    private void UpdateCharacterImage(Image image, int index)
+    private void UpdateCharacterImage(Image image, int index, bool altColor)
     {
-        image.sprite = characterSprites[index];
+        image.sprite = (altColor) ? altCharacterSprites[index] : characterSprites[index];
         image.preserveAspect = true;
     }
 
@@ -336,14 +357,16 @@ public class CharacterSelectionUI : MonoBehaviour
             {
                 playerIndex = 0,
                 characterId = p1PressedId,
-                team = Map.Team.Team1
+                team = Map.Team.Team1,
+                altColor = p1AltColor
             },
 
             new PlayerSelectionData
             {
                 playerIndex = 1,
                 characterId = p2PressedId,
-                team = Map.Team.Team2
+                team = Map.Team.Team2,
+                altColor = p2AltColor
             }
             };
 
