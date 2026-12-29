@@ -4,7 +4,7 @@ public class Movement : MonoBehaviour
 {
     [SerializeField] private float speed = 1.0f;
 
-    [SerializeField] private GameObject CharacterSprite;
+    [SerializeField] public GameObject CharacterSprite;
     [SerializeField] private GameObject invertedConfusion;
     [SerializeField] private GameObject stunConfusion;
 
