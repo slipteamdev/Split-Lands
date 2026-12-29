@@ -72,6 +72,34 @@ public class AnimalMovement : MonoBehaviour
             */
         }
 
+        if (AnimalSpawner.pestes.Count > 0 && this.gameObject.GetComponent<Caracol>() == null && this.gameObject.GetComponent<Monkey>() == null && this.gameObject.GetComponent<CaracolInmortal>() == null) // si hay liras
+        {
+            GameObject nearest = null;
+            float minDist = float.MaxValue;
+            foreach (GameObject peste in AnimalSpawner.pestes)
+            {
+                if (peste == null) continue;
+
+                float distance = Vector2.Distance(this.transform.position, peste.transform.position);
+                if (distance < minDist)
+                {
+                    minDist = distance;
+                    nearest = peste;
+                }
+            }
+
+            if (nearest != null)
+            {
+                if (Vector3.Distance(this.transform.position, nearest.transform.position) < 10.0f) //por ponerle un radio, igual lo quito
+                {
+                    Vector2 dir = nearest.transform.position - this.transform.position;
+                    dir = dir.normalized * atraccionForce;
+                    moveInput = moveInput - dir;
+                    moveInput = moveInput.normalized;
+                }
+            }
+        }
+
 
         velocity = new Vector3(moveInput.x, moveInput.y, 0.0f) * speed;
 
