@@ -91,7 +91,7 @@ MonoBehaviour:
   itemName: Fruta Podrida
   itemImage: {fileID: 6919788212925212257}
   type: 3
-  tier: 1
+  tier: 0
   playerContext: {fileID: 0}
   desvanecimiento: 2
   duracion: 10
