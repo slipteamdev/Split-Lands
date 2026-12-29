@@ -33,6 +33,7 @@ public class DebuffRing : MonoBehaviour
         currentTime += Time.deltaTime;
         if (currentTime >= lifeTime)
         {
+            playerContext.gameObject.GetComponent<AnimationManager>().SetBool("especial", false);
             ReleaseAll();
             Destroy(gameObject);
         }

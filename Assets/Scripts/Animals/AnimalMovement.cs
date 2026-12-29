@@ -30,7 +30,7 @@ public class AnimalMovement : MonoBehaviour
         moveInput = objetive - transform.position;
         moveInput = moveInput.normalized;
 
-        if (AnimalSpawner.liras.Count > 0 && this.gameObject.GetComponent<Caracol>() == null && this.gameObject.GetComponent<Monkey>() == null) // si hay liras
+        if (AnimalSpawner.liras.Count > 0 && this.gameObject.GetComponent<Caracol>() == null && this.gameObject.GetComponent<Monkey>() == null && this.gameObject.GetComponent<CaracolInmortal>() == null) // si hay liras
         {
             GameObject nearest = null;
             float minDist = float.MaxValue;
