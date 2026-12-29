@@ -7,5 +7,15 @@ AnimatorOverrideController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: PolillaAlt
-  m_Controller: {fileID: 0}
-  m_Clips: []
+  m_Controller: {fileID: 9100000, guid: 0dee840b76ce4124ead2034917a06ee8, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 163c6bb7464ec5d47b0a5d29cb1f9f49, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: c9b5588cc8357de498a88d3579585dc1, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: dace403f2fa13d4438a2ab52bbdecd82, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 53df7abd2458f9c4e94367c1fc68652f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 2878cc1e61cb6b2458d60e086ccb96b9, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: cfccb140594e6524cb66b882172e29f7, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: b34bb6f9f242cd34890ba255119638d1, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 119fbe69733b15f4b881c1b1f17f715f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 14dd55f34c0a58844871ae07b67f25e1, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 81f3e09ddbc619141a5d8d10362e0bb1, type: 2}
