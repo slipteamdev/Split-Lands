@@ -21,15 +21,15 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 21300000, guid: 4fda0df43c298974c8b6e175b0058e92, type: 3}
+      value: {fileID: 21300000, guid: 710385f82402bec4b837c0f3005f0789, type: 3}
     - time: 0.083333336
-      value: {fileID: 21300000, guid: 36395740fcaccb746832e303487303b8, type: 3}
+      value: {fileID: 21300000, guid: 6fceca78a27460d4fbd6b1a80787e3aa, type: 3}
     - time: 0.16666667
-      value: {fileID: 21300000, guid: ed347ef570b87054194d62b74ae997f3, type: 3}
+      value: {fileID: 21300000, guid: 710385f82402bec4b837c0f3005f0789, type: 3}
     - time: 0.25
-      value: {fileID: 21300000, guid: c79eb3afe60414b48911e8831bcc3abb, type: 3}
+      value: {fileID: 21300000, guid: 6fceca78a27460d4fbd6b1a80787e3aa, type: 3}
     - time: 0.31666666
-      value: {fileID: 21300000, guid: c79eb3afe60414b48911e8831bcc3abb, type: 3}
+      value: {fileID: 21300000, guid: 6fceca78a27460d4fbd6b1a80787e3aa, type: 3}
     attribute: m_Sprite
     path: 
     classID: 114
@@ -53,11 +53,11 @@ AnimationClip:
       isSerializeReferenceCurve: 0
       metaData: 0
     pptrCurveMapping:
-    - {fileID: 21300000, guid: 4fda0df43c298974c8b6e175b0058e92, type: 3}
-    - {fileID: 21300000, guid: 36395740fcaccb746832e303487303b8, type: 3}
-    - {fileID: 21300000, guid: ed347ef570b87054194d62b74ae997f3, type: 3}
-    - {fileID: 21300000, guid: c79eb3afe60414b48911e8831bcc3abb, type: 3}
-    - {fileID: 21300000, guid: c79eb3afe60414b48911e8831bcc3abb, type: 3}
+    - {fileID: 21300000, guid: 710385f82402bec4b837c0f3005f0789, type: 3}
+    - {fileID: 21300000, guid: 6fceca78a27460d4fbd6b1a80787e3aa, type: 3}
+    - {fileID: 21300000, guid: 710385f82402bec4b837c0f3005f0789, type: 3}
+    - {fileID: 21300000, guid: 6fceca78a27460d4fbd6b1a80787e3aa, type: 3}
+    - {fileID: 21300000, guid: 6fceca78a27460d4fbd6b1a80787e3aa, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
@@ -68,7 +68,7 @@ AnimationClip:
     m_Level: 0
     m_CycleOffset: 0
     m_HasAdditiveReferencePose: 0
-    m_LoopTime: 0
+    m_LoopTime: 1
     m_LoopBlend: 0
     m_LoopBlendOrientation: 0
     m_LoopBlendPositionY: 0
