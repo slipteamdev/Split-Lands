@@ -104,8 +104,8 @@ Material:
     - _GlowInnerRadius: 0.292
     - _GlowIntensity: 1.36
     - _GlowOuterRadius: 2
-    - _GlowSize: 250
-    - _GlowSoftness: 1.58
+    - _GlowSize: 75
+    - _GlowSoftness: 1.3
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
