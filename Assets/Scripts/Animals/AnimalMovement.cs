@@ -134,7 +134,7 @@ public class AnimalMovement : MonoBehaviour
         Transform[] children = transform.GetComponentsInChildren<Transform>();
         GameObject item = null;
         foreach (Transform child in children)
-            if(child.TryGetComponent<Item>(out Item i))
+            if (child.TryGetComponent<Item>(out Item i))
             {
                 item = child.gameObject;
                 break;

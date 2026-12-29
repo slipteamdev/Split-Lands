@@ -3325,95 +3325,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &715091357
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 715091359}
-  - component: {fileID: 715091358}
-  m_Layer: 0
-  m_Name: GameSettingsManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &715091358
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 715091357}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb82d4dfba0b4924bb51267853a6f710, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameSettingsManager
-  dontDestroyOnLoad: 1
-  current:
-    matchDurationSeconds: 180
-    animalBoostTiming: 2
-    animalSpawnBoostPercent: 60
-    baseSpawnIntervalSeconds: 4
-    tierWeights:
-      common: 50
-      uncommon: 35
-      rare: 15
-    typeWeights:
-      draw: 30
-      damage: 28
-      buff: 20
-      debuff: 17
-      other: 15
-    useAllItemsWhenListEmpty: 1
-    allowedItemPrefabs:
-    - {fileID: 8016274735420059284, guid: 35aae7c8277df14458ee4f8463d4dc12, type: 3}
-    - {fileID: 631714098628029026, guid: a7dc2263043eeef4288edca6cf677c42, type: 3}
-    - {fileID: 738218391091034973, guid: 743ec6df3c5938944821e7a96d5a582f, type: 3}
-    - {fileID: 4339836478967467089, guid: a9e3388ad9c72224a8fb5a8223fc9634, type: 3}
-    - {fileID: 7042779228416476178, guid: 31bbd2263bbba074f92f02b2105d2b70, type: 3}
-    - {fileID: 2685775446477620501, guid: 2d552b78853d8284b8606e540abade3f, type: 3}
-    - {fileID: 7132149861369177090, guid: 792d6ed7d3c78a549ab8471612db4d8f, type: 3}
-    - {fileID: 7032612571649455917, guid: 04df546c4bcaaae4d91c112eae6d25f3, type: 3}
-    - {fileID: 674949186268366950, guid: f0b0830c03b4ac9498ebeb05d4b2c8f7, type: 3}
-    - {fileID: 1009137478363896070, guid: 05fdb0722a8982e4991f5df276122458, type: 3}
-    - {fileID: 2760519292999584365, guid: 6fcfc32fd7894c544b11c20b3e2c6253, type: 3}
-    - {fileID: 5122761563767784848, guid: dd3183977a8e7ea42b610e6f60a7128f, type: 3}
-    - {fileID: 6506474089491783721, guid: 55cbb49d33b872a4caade054437b3f69, type: 3}
-    - {fileID: 2533459818770220003, guid: 1112a3889d3e34e4e982ca787c3826eb, type: 3}
-    - {fileID: 5359777613950291215, guid: ce94a561002566d49b2193d22948b1fc, type: 3}
-    - {fileID: 81023399797005958, guid: c98e74be83715f64eab8b9bf3263874b, type: 3}
-    - {fileID: 8415346908150106851, guid: 23092142d89b0da4f874ee5a22a45533, type: 3}
-    - {fileID: 4426504170105392227, guid: ee94053d6730bc94983f8e287d411b47, type: 3}
-    - {fileID: 5353632618127704417, guid: 83b8a287472d54f4fb680b9794dbdd1b, type: 3}
-    - {fileID: 189175159492077139, guid: e9ea8d714aa8bca4ca3eb2f3c9126441, type: 3}
-    - {fileID: 7746478453934550715, guid: 04c7dce142240da4390093269a976a50, type: 3}
-    cooldownRubberBand:
-      enabled: 1
-      losingThreshold: 0.5
-      winningThreshold: 0.7
-      losingMultiplier: 1
-      winningMultiplier: 2
---- !u!4 &715091359
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 715091357}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.29331, y: 1.85522, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &736471563
 GameObject:
   m_ObjectHideFlags: 0
@@ -6503,6 +6414,96 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1648159645}
   m_CullTransparentMesh: 1
+--- !u!1 &1693935084
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1693935086}
+  - component: {fileID: 1693935085}
+  m_Layer: 0
+  m_Name: GameSettingsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1693935085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1693935084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb82d4dfba0b4924bb51267853a6f710, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameSettingsManager
+  dontDestroyOnLoad: 1
+  current:
+    matchDurationSeconds: 180
+    animalBoostTiming: 2
+    animalSpawnBoostPercent: 60
+    baseSpawnIntervalSeconds: 4
+    tierWeights:
+      common: 50
+      uncommon: 35
+      rare: 15
+    typeWeights:
+      draw: 30
+      damage: 28
+      buff: 20
+      debuff: 17
+      other: 15
+    useAllItemsWhenListEmpty: 0
+    allowedItemPrefabs:
+    - {fileID: 8016274735420059284, guid: 35aae7c8277df14458ee4f8463d4dc12, type: 3}
+    - {fileID: 631714098628029026, guid: a7dc2263043eeef4288edca6cf677c42, type: 3}
+    - {fileID: 738218391091034973, guid: 743ec6df3c5938944821e7a96d5a582f, type: 3}
+    - {fileID: 4339836478967467089, guid: a9e3388ad9c72224a8fb5a8223fc9634, type: 3}
+    - {fileID: 7042779228416476178, guid: 31bbd2263bbba074f92f02b2105d2b70, type: 3}
+    - {fileID: 2685775446477620501, guid: 2d552b78853d8284b8606e540abade3f, type: 3}
+    - {fileID: 7132149861369177090, guid: 792d6ed7d3c78a549ab8471612db4d8f, type: 3}
+    - {fileID: 7032612571649455917, guid: 04df546c4bcaaae4d91c112eae6d25f3, type: 3}
+    - {fileID: 674949186268366950, guid: f0b0830c03b4ac9498ebeb05d4b2c8f7, type: 3}
+    - {fileID: 1009137478363896070, guid: 05fdb0722a8982e4991f5df276122458, type: 3}
+    - {fileID: 2760519292999584365, guid: 6fcfc32fd7894c544b11c20b3e2c6253, type: 3}
+    - {fileID: 5122761563767784848, guid: dd3183977a8e7ea42b610e6f60a7128f, type: 3}
+    - {fileID: 6506474089491783721, guid: 55cbb49d33b872a4caade054437b3f69, type: 3}
+    - {fileID: 2533459818770220003, guid: 1112a3889d3e34e4e982ca787c3826eb, type: 3}
+    - {fileID: 2869986486400394363, guid: 12e6cb8c4c8f86848aab66e090c5b896, type: 3}
+    - {fileID: 5359777613950291215, guid: ce94a561002566d49b2193d22948b1fc, type: 3}
+    - {fileID: 81023399797005958, guid: c98e74be83715f64eab8b9bf3263874b, type: 3}
+    - {fileID: 8415346908150106851, guid: 23092142d89b0da4f874ee5a22a45533, type: 3}
+    - {fileID: 4426504170105392227, guid: ee94053d6730bc94983f8e287d411b47, type: 3}
+    - {fileID: 189175159492077139, guid: e9ea8d714aa8bca4ca3eb2f3c9126441, type: 3}
+    - {fileID: 5353632618127704417, guid: 83b8a287472d54f4fb680b9794dbdd1b, type: 3}
+    - {fileID: 7746478453934550715, guid: 04c7dce142240da4390093269a976a50, type: 3}
+    cooldownRubberBand:
+      enabled: 1
+      losingThreshold: 0.5
+      winningThreshold: 0.7
+      losingMultiplier: 1
+      winningMultiplier: 2
+--- !u!4 &1693935086
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1693935084}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.29331, y: 1.85522, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1740022655
 GameObject:
   m_ObjectHideFlags: 0
@@ -8570,4 +8571,4 @@ SceneRoots:
   - {fileID: 188909727}
   - {fileID: 2070141380}
   - {fileID: 1460354620}
-  - {fileID: 715091359}
+  - {fileID: 1693935086}
