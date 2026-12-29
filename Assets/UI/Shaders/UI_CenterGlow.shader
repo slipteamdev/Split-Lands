@@ -60,7 +60,7 @@ Shader "UI/Center Glow Fixed"
 
             #pragma vertex vert
             #pragma fragment frag
-            #pragma target 2.0
+            #pragma target 3.0
 
             #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
             #pragma multi_compile_local _ UNITY_UI_ALPHACLIP
@@ -120,7 +120,19 @@ Shader "UI/Center Glow Fixed"
 
                 // Soft silhouette expansion
 
-                float2 offset = _MainTex_TexelSize.xy * _GlowSize;
+                // Normalizamos a espacio UV (0 a 1) dividiendo por un factor fijo.
+                // Con esto, un _GlowSize de 40 será siempre el 4% del sprite sin importar su resolución.
+                float glowUV = _GlowSize * 0.001; 
+                // Corregimos la proporción (aspect ratio) de la textura para que no se deforme en rectángulos
+                float aspect = _MainTex_TexelSize.w / _MainTex_TexelSize.z; // (alto / ancho)
+                float2 offset = float2(glowUV * aspect, glowUV);
+
+
+                /*
+                // Calcula cuánto cambia la UV por cada píxel real en pantalla
+                float2 uvPerPixel = float2(length(float2(ddx(i.uv.x), ddy(i.uv.x))), length(float2(ddx(i.uv.y), ddy(i.uv.y))));
+                float2 offset = uvPerPixel * _GlowSize;
+                */
 
                 float expanded = 0;
 
