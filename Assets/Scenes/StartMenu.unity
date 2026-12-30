@@ -2450,7 +2450,15 @@ MonoBehaviour:
   mixer: {fileID: 24100000, guid: e8e06e62cdd887d44b2aa29077e82f32, type: 2}
   musicSource: {fileID: 1532246753}
   menuMusic: {fileID: 8300000, guid: 76f1dc0e270c0ea45bf3e92eaf7af738, type: 3}
-  gameplayMusic: {fileID: 8300000, guid: 40872d655a7cfb44c9e36dade187e6e4, type: 3}
+  gameplayMusicList:
+  - track: {fileID: 8300000, guid: 40872d655a7cfb44c9e36dade187e6e4, type: 3}
+    weight: 25
+  - track: {fileID: 8300000, guid: 3d4e11074ac8ca44b9671028add918be, type: 3}
+    weight: 25
+  - track: {fileID: 8300000, guid: 1977be489eb044649827d3c545bfa1f2, type: 3}
+    weight: 25
+  - track: {fileID: 8300000, guid: 7fa8f3daf62a6b14aa582d7358fe755a, type: 3}
+    weight: 25
   sfxSource: {fileID: 1532246755}
   buttonClickClip: {fileID: 8300000, guid: 134f49b6463bfbe4da3f23ce8ff394e0, type: 3}
   bombClip: {fileID: 8300000, guid: 91796fbf2f6c42d47a5953c0a52252e6, type: 3}

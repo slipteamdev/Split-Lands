@@ -1,17 +1,27 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
+
+[Serializable]
+public struct SongListElement
+{
+    public AudioClip track;
+    [Range(0f, 100f)] public float weight;
+}
 
 public class AudioManager : MonoBehaviour
 {
-    public static AudioManager instance; 
+    public static AudioManager instance;
     public AudioMixer mixer;
 
     [Header("Musica de Fondo")]
-    public AudioSource musicSource; 
+    public AudioSource musicSource;
     public AudioClip menuMusic;     // Pista 1: Para menus (StartMenu, Ajustes...)
-    public AudioClip gameplayMusic; // Pista 2: Para la escena de gameplay
+    public List<SongListElement> gameplayMusicList; // Pista 2: Para la escena de gameplay
 
     // El SFX de los botones se pondrá globalmente desde este script para no tener que ir uno por uno
     [Header("SFX de Botones")]
@@ -56,7 +66,7 @@ public class AudioManager : MonoBehaviour
 
     /// Para aplicar sonido a todos los botones, el AudioManager se subscribirá 
     /// cada vez que se abre una escena para recibir los eventos onClick de los botones nuevos
-    
+
     //Subscribir AudioManager
 
     void OnEnable()
@@ -106,7 +116,7 @@ public class AudioManager : MonoBehaviour
         // Cambia la musica cuando se entra a la escena de gameplay
         if (sceneName == "Game")
         {
-            targetClip = gameplayMusic;
+            targetClip = GetRandomTrack(gameplayMusicList);
         }
         else
         {
@@ -128,6 +138,37 @@ public class AudioManager : MonoBehaviour
         {
             sfxSource.PlayOneShot(clip);
         }
+    }
+
+    public void ChangeGameplayTrackList(List<SongListElement> newList)
+    {
+        gameplayMusicList = newList;
+    }
+
+    private AudioClip GetRandomTrack(List<SongListElement> list)
+    {
+        float totalWeight = 0f;
+
+        for (int i = 0; i < list.Count; i++)
+        {
+            totalWeight += list[i].weight;
+        }
+
+        float roll = Random.Range(0f, totalWeight);
+        float sum = 0f;
+
+        for (int i = 0; i < list.Count; i++)
+        {
+            SongListElement entry = list[i];
+            if (entry.track == null || entry.weight <= 0f) continue;
+
+            sum += entry.weight;
+            if (roll < sum)
+            {
+                return entry.track;
+            }
+        }
+        return null;
     }
 
     // Metodos publicos para reproducirlo en la escena de Gamepay
