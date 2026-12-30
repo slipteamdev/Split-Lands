@@ -31,7 +31,7 @@ public abstract class Skill : MonoBehaviour
 
     #region Cooldowns
 
-    public float PlayerCooldownMultiplier => playerContext != null ? playerContext.CooldownSpeedMultiplier : 1f;
+    public float PlayerCooldownMultiplier => playerContext != null ? playerContext.GetCooldownSpeedMultiplier() : 1f;
 
     public float MapCooldownMultiplier => playerContext != null ? playerContext.MapCooldownMultiplier : 1f;
 
