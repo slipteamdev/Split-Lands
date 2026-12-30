@@ -34,18 +34,48 @@ public class CharacterSelectionUI : MonoBehaviour
     [SerializeField] private TMP_Text p2ReadyText;
 
     [Space]
+    [Header("Controles Jugador 1")]
     [SerializeField] private PlayerInput p1Input;
-    [SerializeField] private TMP_Text p1LeftButtonText;
-    [SerializeField] private TMP_Text p1RightButtonText;
+    [SerializeField] private Image p1LeftButtonImage;
+    [SerializeField] private Image p1RightButtonImage;
+    [SerializeField] private Image p1ReadyButtonImage;
+    [SerializeField] private Image p1ChangeColorButtonImage;
     [SerializeField] private TMP_Text p1ReadyButtonText;
 
+
+    [Header("Controles Jugador 2")]
     [SerializeField] private PlayerInput p2Input;
-    [SerializeField] private TMP_Text p2LeftButtonText;
-    [SerializeField] private TMP_Text p2RightButtonText;
+    [SerializeField] private Image p2LeftButtonImage;
+    [SerializeField] private Image p2RightButtonImage;
+    [SerializeField] private Image p2ReadyButtonImage;
+    [SerializeField] private Image p2ChangeColorButtonImage;
     [SerializeField] private TMP_Text p2ReadyButtonText;
 
+
+    [Space]
     [SerializeField] private GameObject countdown;
     [SerializeField] private TMP_Text countdownText;
+
+
+    [Header("Sprites de controles")]
+
+    [Header("WASD")]
+    [SerializeField] private Sprite wasdLeft;
+    [SerializeField] private Sprite wasdRight;
+    [SerializeField] private Sprite wasdConfirm;
+    [SerializeField] private Sprite wasdChangeColor;
+
+    [Header("Arrows")]
+    [SerializeField] private Sprite arrowsLeft;
+    [SerializeField] private Sprite arrowsRight;
+    [SerializeField] private Sprite arrowsConfirm;
+    [SerializeField] private Sprite arrowsChangeColor;
+
+    [Header("GamePad")]
+    [SerializeField] private Sprite gamepadLeft;
+    [SerializeField] private Sprite gamepadRight;
+    [SerializeField] private Sprite gamepadConfirm;
+    [SerializeField] private Sprite gamepadChangeColor;
 
     //PJs que está visualizando cada jugador
     private int p1CurrentIndex = 0;
@@ -71,6 +101,7 @@ public class CharacterSelectionUI : MonoBehaviour
     private int p2PressedId = -1;
 
     //Animación Selección
+    [Space]
     [SerializeField] private float scaleMultiplier = 1.15f;
     [SerializeField] private float animationDuration = 0.15f;
 
@@ -98,8 +129,11 @@ public class CharacterSelectionUI : MonoBehaviour
         UpdateCharacterImage(p1CharacterImage, p1CurrentIndex, p2AltColor);
         UpdateCharacterImage(p2CharacterImage, p2CurrentIndex, p2AltColor);
 
-        SetInputText(p1Input, p1LeftButtonText, p1RightButtonText, p1ReadyText);
-        SetInputText(p2Input, p2LeftButtonText, p2RightButtonText, p2ReadyText);
+        //SetInputText(p1Input, p1LeftButtonText, p1RightButtonText, p1ReadyText);
+        //SetInputText(p2Input, p2LeftButtonText, p2RightButtonText, p2ReadyText);
+        SetInputSprites(p1Input, p1LeftButtonImage, p1RightButtonImage, p1ReadyButtonImage, p1ChangeColorButtonImage);
+        SetInputSprites(p2Input, p2LeftButtonImage, p2RightButtonImage, p2ReadyButtonImage, p2ChangeColorButtonImage);
+
     }
 
     private float matchCountdown;
@@ -121,38 +155,73 @@ public class CharacterSelectionUI : MonoBehaviour
         else matchCountdown = 5f;
     }
 
-    private void SetInputText(PlayerInput input, TMP_Text leftButton, TMP_Text rightButton, TMP_Text confirmButton)
+    //private void SetInputText(PlayerInput input, TMP_Text leftButton, TMP_Text rightButton, TMP_Text confirmButton)
+    //{
+    //    if (input.currentControlScheme == "WASD")
+    //    {
+    //        leftButton.SetText("[A]");
+    //        rightButton.SetText("[D]");
+    //        confirmButton.SetText("[F]");
+
+    //        leftButton.fontSize = 51;
+    //        rightButton.fontSize = 51;
+    //        confirmButton.fontSize = 51;
+    //    }
+    //    else if (input.currentControlScheme == "Arrows")
+    //    {
+    //        leftButton.SetText("Flecha\nIzq.");
+    //        rightButton.SetText("Flecha\nDer.");
+    //        confirmButton.SetText("[Ñ]");
+
+    //        leftButton.fontSize = 26.4f;
+    //        rightButton.fontSize = 26.4f;
+    //        confirmButton.fontSize = 51;
+    //    }
+    //    else if (input.currentControlScheme == "GamePad")
+    //    {
+    //        leftButton.SetText("Izq.\n[Joystick]");
+    //        rightButton.SetText("Der.\n[Joystick]");
+    //        confirmButton.SetText("(Botón izquierdo [Mando])");
+
+    //        leftButton.fontSize = 26.4f;
+    //        rightButton.fontSize = 26.4f;
+    //        confirmButton.fontSize = 26.4f;
+    //    }
+    //}
+
+    private void SetInputSprites(
+     PlayerInput input,
+     Image leftButton,
+     Image rightButton,
+     Image confirmButton,
+     Image changeColorButton)
     {
         if (input.currentControlScheme == "WASD")
         {
-            leftButton.SetText("[A]");
-            rightButton.SetText("[D]");
-            confirmButton.SetText("[F]");
-
-            leftButton.fontSize = 51;
-            rightButton.fontSize = 51;
-            confirmButton.fontSize = 51;
+            leftButton.sprite = wasdLeft;
+            rightButton.sprite = wasdRight;
+            confirmButton.sprite = wasdConfirm;
+            changeColorButton.sprite = wasdChangeColor;
         }
         else if (input.currentControlScheme == "Arrows")
         {
-            leftButton.SetText("Flecha\nIzq.");
-            rightButton.SetText("Flecha\nDer.");
-            confirmButton.SetText("[Ñ]");
-
-            leftButton.fontSize = 26.4f;
-            rightButton.fontSize = 26.4f;
-            confirmButton.fontSize = 51;
+            leftButton.sprite = arrowsLeft;
+            rightButton.sprite = arrowsRight;
+            confirmButton.sprite = arrowsConfirm;
+            changeColorButton.sprite = arrowsChangeColor;
         }
         else if (input.currentControlScheme == "GamePad")
         {
-            leftButton.SetText("Izq.\n[Joystick]");
-            rightButton.SetText("Der.\n[Joystick]");
-            confirmButton.SetText("(Botón izquierdo [Mando])");
-
-            leftButton.fontSize = 26.4f;
-            rightButton.fontSize = 26.4f;
-            confirmButton.fontSize = 26.4f;
+            leftButton.sprite = gamepadLeft;
+            rightButton.sprite = gamepadRight;
+            confirmButton.sprite = gamepadConfirm;
+            changeColorButton.sprite = gamepadChangeColor;
         }
+
+        leftButton.preserveAspect = true;
+        rightButton.preserveAspect = true;
+        confirmButton.preserveAspect = true;
+        changeColorButton.preserveAspect = true;
     }
 
 
