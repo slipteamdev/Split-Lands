@@ -4,7 +4,9 @@ using UnityEngine;
 public class AnimalMovement : MonoBehaviour
 {
     [SerializeField] private float speed = 1.0f;
-    [SerializeField] private float atraccionForce = 3.0f;
+    private float atraccionForce = 3.0f;
+    private float distMin = 1.0f;
+    private float distMax = 10.0f;
 
     private Vector3 objetive;
     private Vector3 velocity;
@@ -48,13 +50,21 @@ public class AnimalMovement : MonoBehaviour
 
             if (nearest != null)
             {
-                if (Vector3.Distance(this.transform.position, nearest.transform.position) > 1.0f)
+                if (Vector3.Distance(this.transform.position, nearest.transform.position) > distMin)
                 {
+                    //float distance = Vector2.Distance(this.transform.position, nearest.transform.position);
+                    //float force = Mathf.Lerp(0, atraccionForce, (distance - distMin) / (distMax - distMin));
+
                     Vector2 dir = nearest.transform.position - this.transform.position;
                     dir = dir.normalized * atraccionForce;
                     moveInput = moveInput + dir;
                     moveInput = moveInput.normalized;
                 }
+                else
+                {
+                    moveInput = Vector2.zero;
+                }
+
             }
 
             /*
@@ -88,13 +98,17 @@ public class AnimalMovement : MonoBehaviour
                 }
             }
 
+
             if (nearest != null)
             {
-                if (Vector3.Distance(this.transform.position, nearest.transform.position) < 10.0f) //por ponerle un radio, igual lo quito
+                if (Vector3.Distance(this.transform.position, nearest.transform.position) < distMax)
                 {
+                    float distance = Vector2.Distance(this.transform.position, nearest.transform.position);
+                    float force = Mathf.Lerp(-1 * atraccionForce, 0, (distance) / (distMax));
+
                     Vector2 dir = nearest.transform.position - this.transform.position;
-                    dir = dir.normalized * atraccionForce;
-                    moveInput = moveInput - dir;
+                    dir = dir.normalized * force;
+                    moveInput = moveInput + dir;
                     moveInput = moveInput.normalized;
                 }
             }
