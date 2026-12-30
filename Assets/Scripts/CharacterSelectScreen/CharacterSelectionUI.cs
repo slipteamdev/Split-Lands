@@ -108,6 +108,9 @@ public class CharacterSelectionUI : MonoBehaviour
     private Coroutine p1SelectionAnimation;
     private Coroutine p2SelectionAnimation;
 
+    //Gestión de popups
+    [SerializeField] private CharacterInfoManager characterInfoManager;
+
     public void ChangeScene(string sceneName)
     {
         SceneManager.LoadScene(sceneName);
@@ -230,6 +233,15 @@ public class CharacterSelectionUI : MonoBehaviour
     {
         if (context.action.ReadValue<Vector2>().x > 0.5 || context.action.ReadValue<Vector2>().x < -0.5)
         {
+            if (characterInfoManager.P1PopupOpen)
+            {
+                if (context.action.ReadValue<Vector2>().x < 0f)
+                    characterInfoManager.PreviousP1Skill();
+                else
+                    characterInfoManager.NextP1Skill();
+
+                return;
+            }
             ChangeCharacterP1(context.action.ReadValue<Vector2>().x < 0f ? -1 : 1);
         }
     }
@@ -269,6 +281,7 @@ public class CharacterSelectionUI : MonoBehaviour
 
     public void ChangeColorP1()
     {
+        if (characterInfoManager.P1PopupOpen) return;
         if (changingP1) return;
         if ((p1CurrentIndex == p2CurrentIndex) && (p1AltColor != p2AltColor)) return;
         p1AltColor = !p1AltColor;
@@ -283,7 +296,7 @@ public class CharacterSelectionUI : MonoBehaviour
             Debug.Log("Ese personaje ya ha sido elegido por el jugador 2.");
             return;
         }*/
-
+        if (characterInfoManager.P1PopupOpen) return;
         if (p1PressedId != -1)
         {
             p1PressedId = -1;
@@ -312,6 +325,15 @@ public class CharacterSelectionUI : MonoBehaviour
     {
         if (context.action.ReadValue<Vector2>().x > 0.5 || context.action.ReadValue<Vector2>().x < -0.5)
         {
+            if (characterInfoManager.P2PopupOpen)
+            {
+                if (context.action.ReadValue<Vector2>().x < 0f)
+                    characterInfoManager.PreviousP2Skill();
+                else
+                    characterInfoManager.NextP2Skill();
+
+                return;
+            }
             ChangeCharacterP2(context.action.ReadValue<Vector2>().x < 0f ? -1 : 1);
         }
     }
@@ -350,6 +372,7 @@ public class CharacterSelectionUI : MonoBehaviour
 
     public void ChangeColorP2()
     {
+        if (characterInfoManager.P2PopupOpen) return;
         if (changingP2) return;
         if ((p1CurrentIndex == p2CurrentIndex) && (p1AltColor != p2AltColor)) return;
         p2AltColor = !p2AltColor;
@@ -365,6 +388,7 @@ public class CharacterSelectionUI : MonoBehaviour
             return;
         }*/
 
+        if (characterInfoManager.P2PopupOpen) return;
         if (p2PressedId != -1)
         {
             p2PressedId = -1;
@@ -415,6 +439,7 @@ public class CharacterSelectionUI : MonoBehaviour
 
         startingMatch = ready;
     }
+
 
     //Comenzar partida
     private void OnStartMatchClicked()
