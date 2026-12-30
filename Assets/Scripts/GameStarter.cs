@@ -107,7 +107,7 @@ public class GameStarter : MonoBehaviour
 
         bool sameChar = (players[0].characterId == players[1].characterId);
         // Inicializamos la UI
-        UIManager.Init(playerList[0], playerList[1], sameChar);
+        UIManager.Init(playerList[0], playerList[1], players[0].altColor, players[1].altColor);
 
     }
 }

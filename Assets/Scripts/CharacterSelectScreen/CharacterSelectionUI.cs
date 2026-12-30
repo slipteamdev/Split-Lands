@@ -49,7 +49,7 @@ public class CharacterSelectionUI : MonoBehaviour
 
     //PJs que está visualizando cada jugador
     private int p1CurrentIndex = 0;
-    private int p2CurrentIndex = 0;
+    private int p2CurrentIndex = 1;
 
     private bool p1AltColor = false;
     private bool p2AltColor = false;
@@ -175,6 +175,7 @@ public class CharacterSelectionUI : MonoBehaviour
 
         p1PressedId = -1;
         p1ReadyButtonText.SetText("Preparandose...");
+        p1AltColor = ((p1CurrentIndex == p2CurrentIndex) && p2AltColor == false);
         startingMatch = false;
 
         if (direction == -1) p1PreviousButton.SetTrigger("Pressed"); else p1NextButton.SetTrigger("Pressed");
@@ -189,7 +190,7 @@ public class CharacterSelectionUI : MonoBehaviour
 
         yield return new WaitForSeconds(0.34f);
 
-        p1AltColor = false;
+
         UpdateCharacterImage(p1CharacterImage, p1CurrentIndex, p1AltColor);
 
         yield return new WaitForSeconds(0.69f);
@@ -200,6 +201,7 @@ public class CharacterSelectionUI : MonoBehaviour
     public void ChangeColorP1()
     {
         if (changingP1) return;
+        if ((p1CurrentIndex == p2CurrentIndex) && (p1AltColor != p2AltColor)) return;
         p1AltColor = !p1AltColor;
         UpdateCharacterImage(p1CharacterImage, p1CurrentIndex, p1AltColor);
     }
@@ -252,7 +254,7 @@ public class CharacterSelectionUI : MonoBehaviour
         p2CurrentIndex = (p2CurrentIndex + direction +
                          characterSprites.Length) %
                          characterSprites.Length;
-
+        p2AltColor = ((p1CurrentIndex == p2CurrentIndex) && p1AltColor == false);
         p2PressedId = -1;
         p2ReadyButtonText.SetText("Preparandose...");
         startingMatch = false;
@@ -269,7 +271,7 @@ public class CharacterSelectionUI : MonoBehaviour
 
         yield return new WaitForSeconds(0.34f);
 
-        p2AltColor = false;
+
         UpdateCharacterImage(p2CharacterImage, p2CurrentIndex, p2AltColor);
 
         yield return new WaitForSeconds(0.69f);
@@ -280,6 +282,7 @@ public class CharacterSelectionUI : MonoBehaviour
     public void ChangeColorP2()
     {
         if (changingP2) return;
+        if ((p1CurrentIndex == p2CurrentIndex) && (p1AltColor != p2AltColor)) return;
         p2AltColor = !p2AltColor;
         UpdateCharacterImage(p2CharacterImage, p2CurrentIndex, p2AltColor);
     }

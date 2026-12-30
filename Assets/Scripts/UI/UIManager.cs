@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
+using Image = UnityEngine.UI.Image;
+using Slider = UnityEngine.UI.Slider;
 
 public class UIManager : MonoBehaviour
 {
@@ -15,22 +16,16 @@ public class UIManager : MonoBehaviour
     private Skill[] player1Skills;
     private Skill[] player2Skills;
 
-    public void Init(GameObject player1Obj, GameObject player2Obj, bool sameChar)
+    public void Init(GameObject player1Obj, GameObject player2Obj, bool p1Alt, bool p2Alt)
     {
         // Le pedimos al SkillManager la referencia a sus habilidades
         player1Skills = (player1Obj.GetComponent<SkillManager>()).GetSkills();
         player2Skills = (player2Obj.GetComponent<SkillManager>()).GetSkills();
 
         // Asigna el fondo de cada jugador al que le corresponde
-        backgrounds[0].sprite = (player1Obj.GetComponent<PlayerContext>()).background1;
-        if (sameChar)
-        {
-            backgrounds[1].sprite = (player2Obj.GetComponent<PlayerContext>()).background2;
-        }
-        else
-        {
-            backgrounds[1].sprite = (player2Obj.GetComponent<PlayerContext>()).background1;
-        }
+        backgrounds[0].sprite = (p1Alt) ? (player1Obj.GetComponent<PlayerContext>()).background2 : (player1Obj.GetComponent<PlayerContext>()).background1;
+        backgrounds[1].sprite = (p2Alt) ? (player2Obj.GetComponent<PlayerContext>()).background2 : (player2Obj.GetComponent<PlayerContext>()).background1;
+
 
 
         // Este bucle asigna los iconos a las habilidades
