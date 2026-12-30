@@ -74,6 +74,19 @@ public class ZumoFeliz : Item
                 Physics.IgnoreCollision(solidCollider, col, true);
             }
         }
+
+        GameObject[] items = GameObject.FindGameObjectsWithTag("Item");
+        foreach (GameObject i in items)
+        {
+
+            Collider[] itemCols = i.GetComponents<Collider>();
+            foreach (Collider col in itemCols)
+            {
+                Physics.IgnoreCollision(solidCollider, col, true);
+            }
+
+
+        }
     }
 
     private void FixedUpdate()
