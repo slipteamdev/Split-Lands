@@ -45,7 +45,7 @@ public class AnimationManager : MonoBehaviour
 
     private void UpdateVisualDirection()
     {
-        if (playerContext.MoveInputAllowed)
+        if (playerContext.MoveInputAllowed && Time.timeScale != 0)
         {
             if (playerContext.orientation.x >= 0.01)
             {
