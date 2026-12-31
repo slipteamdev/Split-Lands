@@ -109,8 +109,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bf40eadfc40f4b40af25ada22ad780d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalMovement
-  speed: 2
-  atraccionForce: 3
+  speed: 1.9
   moving: 1
   dieWhenObjetive: 0
 --- !u!135 &4948752791882657772

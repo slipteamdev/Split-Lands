@@ -24,9 +24,25 @@ public class PlayerContext : MonoBehaviour
 
     public Canvas canvas { get; private set; }
     public float MapCooldownMultiplier = 1.0f;
-    public float CooldownSpeedMultiplier { get; private set; } = 1.0f;
-    public float MovementSpeedMultiplier { get; private set; } = 1.0f;
-    [field: SerializeField] public float StunDurationMultiplier { get; private set; } = 1.0f;
+
+    private float CooldownSpeedMultiplier = 1.0f;
+    public float GetCooldownSpeedMultiplier() { return Mathf.Clamp(CooldownSpeedMultiplier, minCooldownSpeedMultiplier, maxCooldownSpeedMultiplier); }
+
+    private float MovementSpeedMultiplier = 1.0f;
+    public float GetMovementSpeedMultiplier() { return Mathf.Clamp(MovementSpeedMultiplier, minMovementSpeedMultiplier, maxMovementSpeedMultiplier); }
+
+    [SerializeField] private float StunDurationMultiplier = 1.0f;
+    public float GetStunDurationMultiplier() { return Mathf.Clamp(StunDurationMultiplier, minStunDurationMultiplier, maxStunDurationMultiplier); }
+
+    private float minCooldownSpeedMultiplier = 0f;
+    private float maxCooldownSpeedMultiplier = 6.0f;
+
+    private float minMovementSpeedMultiplier = 0.1f;
+    private float maxMovementSpeedMultiplier = 3.0f;
+
+    private float minStunDurationMultiplier = 0.1f;
+    private float maxStunDurationMultiplier = 2.0f;
+
 
     public void Awake()
     {

@@ -95,9 +95,9 @@ MonoBehaviour:
   tier: 1
   playerContext: {fileID: 0}
   pullRadius: 550
-  coneAngle: 45
+  coneAngle: 50
   pullSpeed: 500
-  duration: 7
+  duration: 8.5
   windImage: {fileID: 8035228420873647556}
   canStealFromPlayers: 0
 --- !u!1 &7029892779374157094

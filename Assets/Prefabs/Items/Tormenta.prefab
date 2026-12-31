@@ -95,7 +95,7 @@ MonoBehaviour:
   tier: 2
   playerContext: {fileID: 0}
   duration: 17
-  movementSpeedMultiplier: 0.6
+  movementSpeedMultiplier: 0.65
   cooldownSpeedMultiplier: 0.75
   desvanecimiento: 2
 --- !u!114 &6549934525305754776

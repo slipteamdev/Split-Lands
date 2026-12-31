@@ -172,7 +172,7 @@ MonoBehaviour:
   tier: 1
   playerContext: {fileID: 0}
   speed: 30
-  lifeTime: 10
+  lifeTime: 12
   stunTime: 3
   selfRotationSpeed: 180
   solidCollider: {fileID: 4433021301482147955}

@@ -137,7 +137,7 @@ MonoBehaviour:
   type: 1
   tier: 0
   playerContext: {fileID: 0}
-  speed: 15
+  speed: 20
   stunTime: 2
   solidCollider: {fileID: 2496068073954213984}
   triggerCollider: {fileID: 7291835554337268131}
