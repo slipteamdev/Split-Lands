@@ -32,7 +32,7 @@ public class Ratonera : Item
         transform.position = playerContext.transform.position + new Vector3(direction.x * 2, direction.y * 2, 0);
 
         this.transform.GetChild(0).gameObject.SetActive(true);
-        colocada = true;
+        StartCoroutine(Espera());
 
     }
 
