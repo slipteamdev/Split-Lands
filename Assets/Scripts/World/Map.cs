@@ -31,6 +31,15 @@ public class Map : MonoBehaviour
     private const float TEAM1_MASK_VALUE = 0f;
     private const float TEAM2_MASK_VALUE = 1f;
 
+    private static bool team1Protected = false;
+    private static bool team2Protected = false;
+
+    public static void ToggleProtection(Team team, bool protection)
+    {
+        if (team == Team.Team1) team1Protected = protection;
+        if (team == Team.Team2) team2Protected = protection;
+    }
+
     public void SetPlayer(Transform transform, int playerIndex)
     {
         if (playerIndex == 0) player1 = transform; else player2 = transform;
@@ -117,6 +126,9 @@ public class Map : MonoBehaviour
     private const int ENEMY_UNDRAWABLE_DISTANCE = 24;
     public static void Draw(int x, int y, Sprite destruction, Team team, Vector2 direction)
     {
+        if (team == Team.Team1 && team2Protected) return;
+        if (team == Team.Team2 && team1Protected) return;
+
         int width = destruction.texture.width;
         int height = destruction.texture.height;
         float half_width = width * 0.5f;
