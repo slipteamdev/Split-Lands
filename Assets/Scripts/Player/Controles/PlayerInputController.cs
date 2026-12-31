@@ -8,9 +8,6 @@ public class PlayerInputController : MonoBehaviour
     [SerializeField] private SkillManager skillManager;
     [SerializeField] private PlayerItemsManager itemsManager;
 
-    private GameObject triangulo;
-
-    private bool itemInReach;
 
     Vector2 moveInput;
 

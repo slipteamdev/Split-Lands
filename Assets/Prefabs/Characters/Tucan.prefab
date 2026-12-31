@@ -314,9 +314,9 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   triangle: {fileID: 0}
-  minItemDistance: 120
+  minItemDistance: 150
   MapCooldownMultiplier: 1
-  StunDurationMultiplier: 1
+  StunDurationMultiplier: 1.1
 --- !u!114 &3801084509376741761
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -361,7 +361,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58fb53ca88ddeab488557f13e98c1cb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerItemsManager
-  minItemDistance: 0
   topOfMyHead: {fileID: 5417778168960761253}
 --- !u!114 &1680505317518037761
 MonoBehaviour:
@@ -392,7 +391,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WingAttackSkill
   skillName: Wing Attack
   icon: {fileID: 21300000, guid: dcc139bdea1de684da839bd6b4ae63cb, type: 3}
-  baseCooldown: 0.75
+  baseCooldown: 0.85
   type: 0
   currentCooldown: 0
   destruction: {fileID: 21300000, guid: 64de8ecc9f5fc6442b38723bcbf2393c, type: 3}

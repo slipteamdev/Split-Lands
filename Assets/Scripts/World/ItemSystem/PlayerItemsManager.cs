@@ -3,7 +3,7 @@ using static ItemsManager;
 
 public class PlayerItemsManager : MonoBehaviour
 {
-    [SerializeField] private float minItemDistance;
+    private float minItemDistance;
     [SerializeField] private GameObject topOfMyHead;
 
     private PlayerContext playerContext;
