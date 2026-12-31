@@ -5433,7 +5433,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 710f2aba8136bde439cc3b18830f5dd3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalSpawner
-  animals:
+  defaultAnimalList:
   - prefab: {fileID: 3706450412600076074, guid: a2e6aebf4ed3b914bba000d3cf8cd156, type: 3}
     weight: 90
   - prefab: {fileID: 3490486060001145251, guid: ac129cceefa7f7945b6757fc98012bb5, type: 3}
@@ -5447,8 +5447,8 @@ MonoBehaviour:
   - {fileID: 1740022656}
   - {fileID: 944930356}
   - {fileID: 1052037777}
-  tiempoEntreSpawns: 4
-  margenDeDesviacion: 0.75
+  defaultTiempoEntreSpawns: 4
+  defaultMargenDeDesviacion: 0.75
   fallBackItem: {fileID: 8016274735420059284, guid: 35aae7c8277df14458ee4f8463d4dc12, type: 3}
 --- !u!1 &1192930996
 GameObject:
@@ -6015,6 +6015,7 @@ MonoBehaviour:
   - {fileID: 5353632618127704417, guid: 83b8a287472d54f4fb680b9794dbdd1b, type: 3}
   - {fileID: 189175159492077139, guid: e9ea8d714aa8bca4ca3eb2f3c9126441, type: 3}
   - {fileID: 7746478453934550715, guid: 04c7dce142240da4390093269a976a50, type: 3}
+  - {fileID: 5660027546999045213, guid: c77947b1d0e7939468bd0c6b0d4c5d0d, type: 3}
   typeProbabilities:
   - type: 0
     weight: 30

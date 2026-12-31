@@ -5,36 +5,45 @@ using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-
+[Serializable]
+public struct AnimalSpawnPrefab
+{
+    public GameObject prefab;
+    [Range(0f, 100f)] public float weight;
+}
 public class AnimalSpawner : MonoBehaviour
 {
-    [Serializable]
-    public struct AnimalSpawnPrefab
-    {
-        public GameObject prefab;
-        [Range(0f, 100f)] public float weight;
-    }
+
 
 
     public static List<GameObject> allAnimals = new List<GameObject>();
     public static List<GameObject> liras;
     public static List<GameObject> pestes;
 
-    public List<AnimalSpawnPrefab> animals = new List<AnimalSpawnPrefab>();
+    public List<AnimalSpawnPrefab> defaultAnimalList = new List<AnimalSpawnPrefab>();
+    private List<AnimalSpawnPrefab> AnimalList = new List<AnimalSpawnPrefab>();
+
     public List<Transform> puntosSpawn = new List<Transform>();
 
     private static GameObject animalsParent;
 
-    public float tiempoEntreSpawns = 4f;
-    public float margenDeDesviacion = 0.75f;
+    public float defaultTiempoEntreSpawns = 4f;
+    public float defaultMargenDeDesviacion = 0.75f;
+
+    private float tiempoEntreSpawns = 4f;
+    private float margenDeDesviacion = 0.75f;
 
     [SerializeField] GameObject fallBackItem;
 
     private float tiempoReal;
 
+    private Coroutine revertCoroutine;
+
     public void Init(float baseTime)
     {
-        tiempoEntreSpawns = baseTime;
+        defaultTiempoEntreSpawns = baseTime;
+
+        RevertToDefault();
     }
 
     public static void AddPeste(GameObject obj)
@@ -63,7 +72,30 @@ public class AnimalSpawner : MonoBehaviour
     }
     public void IncreaseSpawnSpeed(float t)
     {
-        tiempoEntreSpawns /= 1f + (t / 100);
+        defaultTiempoEntreSpawns /= 1f + (t / 100);
+    }
+
+    public void ChangeSpawnTable(List<AnimalSpawnPrefab> list, float spawnSpeed, float desviacion, float duration)
+    {
+        AnimalList = list;
+        tiempoEntreSpawns = spawnSpeed;
+        margenDeDesviacion = desviacion;
+        if (revertCoroutine != null) StopCoroutine(revertCoroutine);
+        revertCoroutine = StartCoroutine(RevertRoutine(duration));
+    }
+
+    private IEnumerator RevertRoutine(float t)
+    {
+        yield return new WaitForSeconds(t);
+        RevertToDefault();
+        revertCoroutine = null;
+    }
+
+    private void RevertToDefault()
+    {
+        AnimalList = defaultAnimalList;
+        tiempoEntreSpawns = defaultTiempoEntreSpawns;
+        margenDeDesviacion = defaultMargenDeDesviacion;
     }
     private void Start()
     {
@@ -71,6 +103,7 @@ public class AnimalSpawner : MonoBehaviour
         allAnimals = new List<GameObject>();
         liras = new List<GameObject>();
         pestes = new List<GameObject>();
+        AnimalList = defaultAnimalList;
         StartCoroutine(SpawnLoop());
     }
 
@@ -87,7 +120,7 @@ public class AnimalSpawner : MonoBehaviour
 
     public void SpawnAnimal()
     {
-        if (animals.Count == 0 || puntosSpawn.Count == 0)
+        if (AnimalList.Count == 0 || puntosSpawn.Count == 0)
             return;
 
 
@@ -145,17 +178,17 @@ public class AnimalSpawner : MonoBehaviour
     {
         float totalWeight = 0f;
 
-        for (int i = 0; i < animals.Count; i++)
+        for (int i = 0; i < AnimalList.Count; i++)
         {
-            totalWeight += animals[i].weight;
+            totalWeight += AnimalList[i].weight;
         }
 
         float roll = Random.Range(0f, totalWeight);
         float sum = 0f;
 
-        for (int i = 0; i < animals.Count; i++)
+        for (int i = 0; i < AnimalList.Count; i++)
         {
-            AnimalSpawnPrefab entry = animals[i];
+            AnimalSpawnPrefab entry = AnimalList[i];
             if (entry.prefab == null || entry.weight <= 0f) continue;
 
             sum += entry.weight;
