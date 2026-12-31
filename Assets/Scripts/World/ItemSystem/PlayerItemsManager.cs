@@ -1,10 +1,9 @@
 using UnityEngine;
 using static ItemsManager;
-using static UnityEngine.UI.GridLayoutGroup;
 
 public class PlayerItemsManager : MonoBehaviour
 {
-    [SerializeField] private float minDistance;
+    private float minItemDistance;
     [SerializeField] private GameObject topOfMyHead;
 
     private PlayerContext playerContext;
@@ -15,13 +14,14 @@ public class PlayerItemsManager : MonoBehaviour
     public void Start()
     {
         playerContext = GetComponent<PlayerContext>();
+        minItemDistance = playerContext.minItemDistance;
     }
 
     public bool hasItem()
     {
         return (playerItem != null);
     }
-    public bool ItemInReach(GameObject triangle)
+    public bool ItemInReach()
     {
         Vector2 posicionJugador;
         RectTransformUtility.ScreenPointToLocalPointInRectangle( // HAY QUE PONER ESTA MIERDA PORQUE SINO NO COMPARA BIEN LAS POSICIONES
@@ -30,7 +30,7 @@ public class PlayerItemsManager : MonoBehaviour
             null,
             out posicionJugador
         );
-        return ItemNear(posicionJugador, minDistance, triangle);
+        return ItemNear(posicionJugador, minItemDistance);
     }
 
     public void BasicPressed()
@@ -57,7 +57,7 @@ public class PlayerItemsManager : MonoBehaviour
             null,
             out posicionJugador
         );
-        playerItem = ItemsManager.TryGetOne(posicionJugador, minDistance);
+        playerItem = ItemsManager.TryGetOne(posicionJugador, minItemDistance);
 
         //playerItem = ItemsManager.TryGetOne(this.transform.position, minDistance);
 

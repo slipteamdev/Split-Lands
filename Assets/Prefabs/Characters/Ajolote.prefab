@@ -918,8 +918,9 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   triangle: {fileID: 0}
+  minItemDistance: 120
   MapCooldownMultiplier: 1
-  <StunDurationMultiplier>k__BackingField: 1
+  StunDurationMultiplier: 1
 --- !u!114 &7384125042165118610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -964,7 +965,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58fb53ca88ddeab488557f13e98c1cb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerItemsManager
-  minDistance: 130
+  minItemDistance: 0
   topOfMyHead: {fileID: 2326245281419276018}
 --- !u!114 &7388368802295917194
 MonoBehaviour:

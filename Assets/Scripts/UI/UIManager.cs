@@ -25,15 +25,27 @@ public class UIManager : MonoBehaviour
     private PlayerInput PlayerInput1;
     private PlayerInput PlayerInput2;
 
+    private GameObject TriangleP1;
+    private GameObject TriangleP2;
+
+    private PlayerContext contextP1;
+    private PlayerContext contextP2;
+
     public void Init(GameObject player1Obj, GameObject player2Obj, bool p1Alt, bool p2Alt)
     {
         // Le pedimos al SkillManager la referencia a sus habilidades
         player1Skills = (player1Obj.GetComponent<SkillManager>()).GetSkills();
         player2Skills = (player2Obj.GetComponent<SkillManager>()).GetSkills();
 
+        contextP1 = player1Obj.GetComponent<PlayerContext>();
+        contextP2 = player2Obj.GetComponent<PlayerContext>();
+
         // Asigna el fondo de cada jugador al que le corresponde
-        backgrounds[0].sprite = (p1Alt) ? (player1Obj.GetComponent<PlayerContext>()).background2 : (player1Obj.GetComponent<PlayerContext>()).background1;
-        backgrounds[1].sprite = (p2Alt) ? (player2Obj.GetComponent<PlayerContext>()).background2 : (player2Obj.GetComponent<PlayerContext>()).background1;
+        backgrounds[0].sprite = (p1Alt) ? contextP1.background2 : contextP1.background1;
+        backgrounds[1].sprite = (p2Alt) ? contextP2.background2 : contextP2.background1;
+
+        TriangleP1 = contextP1.triangle;
+        TriangleP2 = contextP2.triangle;
 
         PlayerInput1 = player1Obj.GetComponent<PlayerInput>();
         PlayerInput2 = player2Obj.GetComponent<PlayerInput>();
@@ -81,6 +93,35 @@ public class UIManager : MonoBehaviour
         UpdateTimer();
         UpdateSlider();
         UpdateCooldowns();
+
+        UpdateTriangles();
+    }
+
+    private void UpdateTriangles()
+    {
+        if (contextP1 != null)
+        {
+            Vector2 posicionJugador1;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle( // HAY QUE PONER ESTA MIERDA PORQUE SINO NO COMPARA BIEN LAS POSICIONES
+                contextP1.canvas.gameObject.GetComponent<RectTransform>(),
+                contextP1.transform.position,
+                null,
+                out posicionJugador1
+            );
+            ItemsManager.SetTriangle(posicionJugador1, contextP1.minItemDistance, TriangleP1);
+        }
+
+        if (contextP2 != null)
+        {
+            Vector2 posicionJugador2;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle( // HAY QUE PONER ESTA MIERDA PORQUE SINO NO COMPARA BIEN LAS POSICIONES
+                contextP2.canvas.gameObject.GetComponent<RectTransform>(),
+                contextP2.transform.position,
+                null,
+                out posicionJugador2
+            );
+            ItemsManager.SetTriangle(posicionJugador2, contextP2.minItemDistance, TriangleP2);
+        }
     }
 
     private void UpdateSlider()

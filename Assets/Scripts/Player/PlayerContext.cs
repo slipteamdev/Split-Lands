@@ -21,6 +21,8 @@ public class PlayerContext : MonoBehaviour
 
     public GameObject triangle;
 
+    public float minItemDistance;
+
 
     public Canvas canvas { get; private set; }
     public float MapCooldownMultiplier = 1.0f;

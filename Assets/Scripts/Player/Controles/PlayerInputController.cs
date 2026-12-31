@@ -8,16 +8,10 @@ public class PlayerInputController : MonoBehaviour
     [SerializeField] private SkillManager skillManager;
     [SerializeField] private PlayerItemsManager itemsManager;
 
-    private GameObject triangulo;
-
-    private bool itemInReach;
 
     Vector2 moveInput;
 
-    private void Start()
-    {
-        triangulo = this.gameObject.GetComponent<PlayerContext>().triangle;
-    }
+
     public void OnMovement(InputAction.CallbackContext context)
     {
         moveInput = context.ReadValue<Vector2>();
@@ -26,25 +20,17 @@ public class PlayerInputController : MonoBehaviour
 
 
     }
-    private void Update()
-    {
-        if (Time.timeScale == 0) // Si esta en pausa, no hace nada
-        {
-            return;
-        }
-        itemsManager.ItemInReach(triangulo);
 
-    }
     public void OnBasicButton(InputAction.CallbackContext context)
     {
         if (Time.timeScale == 0) // Si esta en pausa, no hace nada
         {
             return;
         }
-        itemInReach = itemsManager.ItemInReach(triangulo);
+
         if (context.performed && context.ReadValueAsButton())
         {
-            if (itemInReach || itemsManager.hasItem())
+            if (itemsManager.ItemInReach() || itemsManager.hasItem())
             {
                 // usar item
                 itemsManager.BasicPressed();
