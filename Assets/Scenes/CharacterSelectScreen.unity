@@ -717,7 +717,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &77920432
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1731,7 +1731,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &160462935
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5099,7 +5099,19 @@ MonoBehaviour:
     m_ActionId: ad024258-02dd-4960-b20f-99e3b1261079
     m_ActionName: 'Gameplay/BasicSkill[/XInputControllerWindows/buttonWest,/Keyboard/f,/Keyboard/backslash]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1235173357}
+        m_TargetAssemblyTypeName: CharacterInfoManager, Assembly-CSharp
+        m_MethodName: ToggleP1Popup
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: d1963094-cb7c-4df6-930c-e8876aa2eeb6
     m_ActionName: 'Gameplay/SpecialSkill[/XInputControllerWindows/buttonSouth,/Keyboard/g,/Keyboard/quote]'
   - m_PersistentCalls:
@@ -5700,12 +5712,14 @@ MonoBehaviour:
   p1LeftButtonImage: {fileID: 343891768}
   p1RightButtonImage: {fileID: 1062914752}
   p1ReadyButtonImage: {fileID: 939273072}
+  p1InfoButtonImage: {fileID: 129939919}
   p1ChangeColorButtonImage: {fileID: 547483846}
   p1ReadyButtonText: {fileID: 104562761}
   p2Input: {fileID: 996670091}
   p2LeftButtonImage: {fileID: 1405873318}
   p2RightButtonImage: {fileID: 1613325570}
   p2ReadyButtonImage: {fileID: 2057340056}
+  p2InfoButtonImage: {fileID: 779853482}
   p2ChangeColorButtonImage: {fileID: 784185573}
   p2ReadyButtonText: {fileID: 1096601906}
   countdown: {fileID: 1352665947}
@@ -5713,14 +5727,17 @@ MonoBehaviour:
   wasdLeft: {fileID: -1541029996, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
   wasdRight: {fileID: 2106444133, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
   wasdConfirm: {fileID: -1129829574, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
+  wasdInfo: {fileID: -944822707, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
   wasdChangeColor: {fileID: 1779229508, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
   arrowsLeft: {fileID: 2021603921, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
   arrowsRight: {fileID: 516212451, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
   arrowsConfirm: {fileID: -810220489, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
+  arrowsInfo: {fileID: 816741414, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
   arrowsChangeColor: {fileID: 179245668, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
   gamepadLeft: {fileID: 1369684357, guid: 4e87f2dfba1ac874a9b19e90a33d72cb, type: 3}
   gamepadRight: {fileID: 1369684357, guid: 4e87f2dfba1ac874a9b19e90a33d72cb, type: 3}
   gamepadConfirm: {fileID: 362224392, guid: 4e87f2dfba1ac874a9b19e90a33d72cb, type: 3}
+  gamepadInfo: {fileID: -939750050, guid: 4e87f2dfba1ac874a9b19e90a33d72cb, type: 3}
   gamepadChangeColor: {fileID: 1545502899, guid: 4e87f2dfba1ac874a9b19e90a33d72cb, type: 3}
   scaleMultiplier: 1.15
   animationDuration: 0.15
@@ -7439,7 +7456,7 @@ GameObject:
   - component: {fileID: 779853483}
   - component: {fileID: 779853482}
   m_Layer: 5
-  m_Name: ImgBotonInfoP1
+  m_Name: ImgBotonInfoP2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9556,7 +9573,19 @@ MonoBehaviour:
     m_ActionId: ad024258-02dd-4960-b20f-99e3b1261079
     m_ActionName: 'Gameplay/BasicSkill[/XInputControllerWindows/buttonWest,/Keyboard/f,/Keyboard/backslash]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1235173357}
+        m_TargetAssemblyTypeName: CharacterInfoManager, Assembly-CSharp
+        m_MethodName: ToggleP2Popup
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: d1963094-cb7c-4df6-930c-e8876aa2eeb6
     m_ActionName: 'Gameplay/SpecialSkill[/XInputControllerWindows/buttonSouth,/Keyboard/g,/Keyboard/quote]'
   - m_PersistentCalls:

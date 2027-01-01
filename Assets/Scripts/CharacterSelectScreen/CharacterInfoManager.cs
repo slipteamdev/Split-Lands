@@ -1,10 +1,10 @@
 using System.Collections;
 using System.IO;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
-using TMPro;
-using UnityEngine.Video;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 [System.Serializable]
 public class CharacterDatabase
@@ -62,8 +62,8 @@ public class CharacterInfoManager : MonoBehaviour
     [Header("Habilidad actual")]
     private int p1CurrentSkill = 0;
     private int p2CurrentSkill = 0;
-    public bool P1PopupOpen { get; private set; }
-    public bool P2PopupOpen { get; private set; }
+    public bool P1PopupOpen { get; private set; } = false;
+    public bool P2PopupOpen { get; private set; } = false;
 
     [Header("Videos")]
     [SerializeField] private VideoPlayer p1VideoPlayer;
@@ -258,6 +258,10 @@ public class CharacterInfoManager : MonoBehaviour
         {
             CloseP1Info();
         }
+        else
+        {
+            OpenP1Info();
+        }
     }
 
     public void ToggleP2Popup()
@@ -265,6 +269,10 @@ public class CharacterInfoManager : MonoBehaviour
         if (P2PopupOpen)
         {
             CloseP2Info();
+        }
+        else
+        {
+            OpenP2Info();
         }
     }
 
