@@ -5,17 +5,19 @@ using UnityEngine.UI;
 public class LluviaZumo : Item
 {
     [SerializeField] private float duration;
+    [SerializeField] private ClimateEffectInfo visualEffect;
 
     [SerializeField] private float desvanecimiento = 2f;
     private Image im;
 
-    private Coroutine coroutine;
+    private UIManager uiManager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public override void Start()
     {
         base.Start();
         im = GetComponent<Image>();
-
+        uiManager = FindAnyObjectByType<UIManager>();
+        visualEffect.duration = duration;
     }
 
     // Update is called once per frame
@@ -30,11 +32,6 @@ public class LluviaZumo : Item
         ItemsManager.RemoveObject(this.gameObject);
         StartCoroutine(Desvanecimiento());
 
-        if (coroutine != null)
-        {
-            StopCoroutine(coroutine);
-        }
-        coroutine = StartCoroutine(Effect());
 
     }
     IEnumerator Desvanecimiento()
@@ -46,6 +43,11 @@ public class LluviaZumo : Item
         Vector3 escalaInicial = im.transform.localScale;
         Vector3 escalaFinal = escalaInicial * 2.5f;
 
+        Map.ToggleProtection(playerContext.Team, 1);
+        if (uiManager != null)
+        {
+            uiManager.SetClimaticEffect(visualEffect, playerContext.Team);
+        }
         float tiempo = 0f;
         while (tiempo < desvanecimiento)
         {
@@ -59,15 +61,12 @@ public class LluviaZumo : Item
         }
         im.color = colorFinal;
         im.transform.localScale = escalaFinal;
+        yield return new WaitForSeconds(duration - tiempo);
+        Map.ToggleProtection(playerContext.Team, -1);
+        Destroy(gameObject);
 
     }
 
-    IEnumerator Effect()
-    {
-        Map.ToggleProtection(playerContext.Team, true);
-        // meter aquí efecto visual
-        yield return new WaitForSeconds(duration);
-        Map.ToggleProtection(playerContext.Team, false);
-    }
+
 
 }

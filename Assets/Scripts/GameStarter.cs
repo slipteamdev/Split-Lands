@@ -81,9 +81,7 @@ public class GameStarter : MonoBehaviour
         playerList[1].GetComponent<PlayerContext>().UIEfects = player2EfectsIcons;
 
         playerList[0].GetComponent<PlayerContext>().tormenta[0] = tormentas[0];
-        playerList[0].GetComponent<PlayerContext>().tormenta[1] = tormentas[1];
-        playerList[1].GetComponent<PlayerContext>().tormenta[0] = tormentas[2];
-        playerList[1].GetComponent<PlayerContext>().tormenta[1] = tormentas[3];
+        playerList[1].GetComponent<PlayerContext>().tormenta[0] = tormentas[1];
         // Asignamos input
         PlayerInputManagerInitialicer.Init(playerList[0], playerList[1]);
 

@@ -18,6 +18,12 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Sprite[] inputIconSpritesARROWS;
     [SerializeField] private Sprite[] inputIconSpritesGAMEPAD;
     [SerializeField] private Image[] backgrounds;
+    [SerializeField] private GameObject[] fatherClimaticEffects;
+    [SerializeField] private GameObject climaticEffectPrefab;
+
+    [SerializeField] private bool allowMultipleClimaticEffects = true;
+    private GameObject ClimaticEffectP1;
+    private GameObject ClimaticEffectP2;
 
     private Skill[] player1Skills;
     private Skill[] player2Skills;
@@ -146,6 +152,23 @@ public class UIManager : MonoBehaviour
             {
                 cooldownsPlayer1[i].fillAmount = player1Skills[i].CooldownNormalized;
                 cooldownsPlayer2[i].fillAmount = player2Skills[i].CooldownNormalized;
+            }
+        }
+    }
+
+    public void SetClimaticEffect(ClimateEffectInfo info, Map.Team team)
+    {
+        if (allowMultipleClimaticEffects)
+        {
+            if (team == Map.Team.Team1)
+            {
+                GameObject obj = Instantiate(climaticEffectPrefab, fatherClimaticEffects[0].transform);
+                obj.GetComponent<ClimaticEffect>().Init(info, true);
+            }
+            else if (team == Map.Team.Team2)
+            {
+                GameObject obj = Instantiate(climaticEffectPrefab, fatherClimaticEffects[1].transform);
+                obj.GetComponent<ClimaticEffect>().Init(info, true);
             }
         }
     }
