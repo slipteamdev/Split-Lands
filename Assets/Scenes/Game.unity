@@ -1358,13 +1358,13 @@ MonoBehaviour:
   - {fileID: 470801927}
   - {fileID: 68166383}
   inputIconSpritesWASD:
-  - {fileID: -422710828, guid: a692ed91e82d7da4aa9a6798581cd4d4, type: 3}
-  - {fileID: -2052513577, guid: a692ed91e82d7da4aa9a6798581cd4d4, type: 3}
-  - {fileID: -452802626, guid: a692ed91e82d7da4aa9a6798581cd4d4, type: 3}
+  - {fileID: -1129829574, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
+  - {fileID: -944822707, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
+  - {fileID: 1779229508, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
   inputIconSpritesARROWS:
-  - {fileID: 125876825, guid: a692ed91e82d7da4aa9a6798581cd4d4, type: 3}
-  - {fileID: 1729462433, guid: a692ed91e82d7da4aa9a6798581cd4d4, type: 3}
-  - {fileID: -633804029, guid: a692ed91e82d7da4aa9a6798581cd4d4, type: 3}
+  - {fileID: -810220489, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
+  - {fileID: 816741414, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
+  - {fileID: 179245668, guid: dc1fd77bd9a5a3046959239daf9fde9f, type: 3}
   inputIconSpritesGAMEPAD:
   - {fileID: 362224392, guid: 4e87f2dfba1ac874a9b19e90a33d72cb, type: 3}
   - {fileID: -939750050, guid: 4e87f2dfba1ac874a9b19e90a33d72cb, type: 3}

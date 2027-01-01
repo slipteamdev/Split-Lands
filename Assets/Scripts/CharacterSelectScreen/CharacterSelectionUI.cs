@@ -39,6 +39,7 @@ public class CharacterSelectionUI : MonoBehaviour
     [SerializeField] private Image p1LeftButtonImage;
     [SerializeField] private Image p1RightButtonImage;
     [SerializeField] private Image p1ReadyButtonImage;
+    [SerializeField] private Image p1InfoButtonImage;
     [SerializeField] private Image p1ChangeColorButtonImage;
     [SerializeField] private TMP_Text p1ReadyButtonText;
 
@@ -48,6 +49,7 @@ public class CharacterSelectionUI : MonoBehaviour
     [SerializeField] private Image p2LeftButtonImage;
     [SerializeField] private Image p2RightButtonImage;
     [SerializeField] private Image p2ReadyButtonImage;
+    [SerializeField] private Image p2InfoButtonImage;
     [SerializeField] private Image p2ChangeColorButtonImage;
     [SerializeField] private TMP_Text p2ReadyButtonText;
 
@@ -63,18 +65,21 @@ public class CharacterSelectionUI : MonoBehaviour
     [SerializeField] private Sprite wasdLeft;
     [SerializeField] private Sprite wasdRight;
     [SerializeField] private Sprite wasdConfirm;
+    [SerializeField] private Sprite wasdInfo;
     [SerializeField] private Sprite wasdChangeColor;
 
     [Header("Arrows")]
     [SerializeField] private Sprite arrowsLeft;
     [SerializeField] private Sprite arrowsRight;
     [SerializeField] private Sprite arrowsConfirm;
+    [SerializeField] private Sprite arrowsInfo;
     [SerializeField] private Sprite arrowsChangeColor;
 
     [Header("GamePad")]
     [SerializeField] private Sprite gamepadLeft;
     [SerializeField] private Sprite gamepadRight;
     [SerializeField] private Sprite gamepadConfirm;
+    [SerializeField] private Sprite gamepadInfo;
     [SerializeField] private Sprite gamepadChangeColor;
 
     //PJs que está visualizando cada jugador
@@ -134,8 +139,8 @@ public class CharacterSelectionUI : MonoBehaviour
 
         //SetInputText(p1Input, p1LeftButtonText, p1RightButtonText, p1ReadyText);
         //SetInputText(p2Input, p2LeftButtonText, p2RightButtonText, p2ReadyText);
-        SetInputSprites(p1Input, p1LeftButtonImage, p1RightButtonImage, p1ReadyButtonImage, p1ChangeColorButtonImage);
-        SetInputSprites(p2Input, p2LeftButtonImage, p2RightButtonImage, p2ReadyButtonImage, p2ChangeColorButtonImage);
+        SetInputSprites(p1Input, p1LeftButtonImage, p1RightButtonImage, p1ReadyButtonImage, p1ChangeColorButtonImage, p1InfoButtonImage);
+        SetInputSprites(p2Input, p2LeftButtonImage, p2RightButtonImage, p2ReadyButtonImage, p2ChangeColorButtonImage, p2InfoButtonImage);
 
     }
 
@@ -197,7 +202,8 @@ public class CharacterSelectionUI : MonoBehaviour
      Image leftButton,
      Image rightButton,
      Image confirmButton,
-     Image changeColorButton)
+     Image changeColorButton,
+     Image infoButton)
     {
         if (input.currentControlScheme == "WASD")
         {
@@ -205,6 +211,8 @@ public class CharacterSelectionUI : MonoBehaviour
             rightButton.sprite = wasdRight;
             confirmButton.sprite = wasdConfirm;
             changeColorButton.sprite = wasdChangeColor;
+            infoButton.sprite = wasdInfo;
+
         }
         else if (input.currentControlScheme == "Arrows")
         {
@@ -212,6 +220,7 @@ public class CharacterSelectionUI : MonoBehaviour
             rightButton.sprite = arrowsRight;
             confirmButton.sprite = arrowsConfirm;
             changeColorButton.sprite = arrowsChangeColor;
+            infoButton.sprite = arrowsInfo;
         }
         else if (input.currentControlScheme == "GamePad")
         {
@@ -219,12 +228,14 @@ public class CharacterSelectionUI : MonoBehaviour
             rightButton.sprite = gamepadRight;
             confirmButton.sprite = gamepadConfirm;
             changeColorButton.sprite = gamepadChangeColor;
+            infoButton.sprite = gamepadInfo;
         }
 
         leftButton.preserveAspect = true;
         rightButton.preserveAspect = true;
         confirmButton.preserveAspect = true;
         changeColorButton.preserveAspect = true;
+        infoButton.preserveAspect = true;
     }
 
 
