@@ -93,5 +93,12 @@ MonoBehaviour:
   type: 2
   tier: 2
   playerContext: {fileID: 0}
-  duration: 6.5
+  duration: 5.5
+  visualEffect:
+    sprites:
+    - {fileID: -1394331087, guid: 29674301eaac29f43853797fd6b9bdaf, type: 3}
+    - {fileID: 1330632946, guid: 29674301eaac29f43853797fd6b9bdaf, type: 3}
+    - {fileID: -1109531558, guid: 29674301eaac29f43853797fd6b9bdaf, type: 3}
+    duration: 0
+    fps: 6
   desvanecimiento: 2

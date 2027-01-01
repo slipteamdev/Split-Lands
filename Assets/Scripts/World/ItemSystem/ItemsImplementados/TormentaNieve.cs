@@ -8,11 +8,15 @@ public class TormentaNieve : Item
     [SerializeField] private float duration;
     [SerializeField] private float movementSpeedMultiplier;
     [SerializeField] private float cooldownSpeedMultiplier;
+    [SerializeField] private ClimateEffectInfo visualEffect;
 
 
     [SerializeField] private float desvanecimiento = 2f;
+    private UIManager uiManager;
     private Image im;
     private GiraGira gira;
+    private Coroutine iceEffectCoroutine;
+    private PlayerContext other;
 
     public override void Start()
     {
@@ -21,6 +25,8 @@ public class TormentaNieve : Item
         im = GetComponent<Image>();
         gira = GetComponent<GiraGira>();
         gira.enabled = false;
+        uiManager = FindAnyObjectByType<UIManager>();
+        visualEffect.duration = duration;
     }
     public override void Execute()
     {
@@ -33,7 +39,7 @@ public class TormentaNieve : Item
         ItemsManager.RemoveObject(this.gameObject);
 
         transform.position = playerContext.transform.position + new Vector3(0, 2, 0);
-
+        other = PlayerOwner.GetComponent<PlayerContext>().EnemyPlayer.GetComponent<PlayerContext>();
         gira.enabled = true;
         StartCoroutine(GoToEnemy());
 
@@ -57,12 +63,20 @@ public class TormentaNieve : Item
         this.transform.SetParent(playerContext.EnemyPlayer.gameObject.GetComponent<Movement>().CharacterSprite.transform);
 
 
-        PlayerContext other = PlayerOwner.GetComponent<PlayerContext>().EnemyPlayer.GetComponent<PlayerContext>();
+
         other.ApplyMovementSpeedModifier(movementSpeedMultiplier, duration);
         other.ApplyCooldownSpeedModifier(cooldownSpeedMultiplier, duration);
 
-        PlayerOwner.GetComponent<PlayerContext>().EnemyPlayer.GetComponent<PlayerContext>().tormenta[0].SetActive(true);
-        PlayerOwner.GetComponent<PlayerContext>().EnemyPlayer.GetComponent<PlayerContext>().tormenta[1].SetActive(true);
+        if (uiManager != null)
+        {
+            uiManager.SetClimaticEffect(visualEffect, other.Team);
+        }
+
+        if (iceEffectCoroutine != null)
+        {
+            StopCoroutine(iceEffectCoroutine);
+        }
+        iceEffectCoroutine = StartCoroutine(IceEffect());
 
 
         Color colorInicial = im.color;
@@ -88,9 +102,17 @@ public class TormentaNieve : Item
 
         yield return new WaitForSeconds(duration - tiempo);
 
-        PlayerOwner.GetComponent<PlayerContext>().EnemyPlayer.GetComponent<PlayerContext>().tormenta[0].SetActive(false);
-        PlayerOwner.GetComponent<PlayerContext>().EnemyPlayer.GetComponent<PlayerContext>().tormenta[1].SetActive(false);
+
+
 
         Destroy(this.gameObject);
+    }
+
+    IEnumerator IceEffect()
+    {
+        other.tormenta[0].SetActive(true);
+        yield return new WaitForSeconds(duration);
+        other.tormenta[0].SetActive(false);
+        iceEffectCoroutine = null;
     }
 }
