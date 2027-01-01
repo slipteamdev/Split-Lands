@@ -725,6 +725,14 @@ MonoBehaviour:
   movementSpeedMultiplier: 0.5
   cooldownSpeedMultiplier: 0.5
   stunDurationMultiplier: 1.33
+  visualEffect:
+    sprites:
+    - {fileID: -1394331087, guid: 29674301eaac29f43853797fd6b9bdaf, type: 3}
+    - {fileID: -902967637, guid: 29674301eaac29f43853797fd6b9bdaf, type: 3}
+    - {fileID: 1330632946, guid: 29674301eaac29f43853797fd6b9bdaf, type: 3}
+    - {fileID: 323443645, guid: 29674301eaac29f43853797fd6b9bdaf, type: 3}
+    duration: 0
+    fps: 6
 --- !u!1 &4721660904901790438
 GameObject:
   m_ObjectHideFlags: 0
