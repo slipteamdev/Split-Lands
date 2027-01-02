@@ -2453,9 +2453,9 @@ MonoBehaviour:
   musicSource: {fileID: 1532246753}
   menuMusic: {fileID: 8300000, guid: 76f1dc0e270c0ea45bf3e92eaf7af738, type: 3}
   gameplayMusicList:
-  - track: {fileID: 8300000, guid: 40872d655a7cfb44c9e36dade187e6e4, type: 3}
+  - track: {fileID: 8300000, guid: 581d733a442669a4885a5e4772487c3e, type: 3}
     weight: 25
-  - track: {fileID: 8300000, guid: 3d4e11074ac8ca44b9671028add918be, type: 3}
+  - track: {fileID: 8300000, guid: 965d1adbe015ad343af0727a0c3f7c81, type: 3}
     weight: 25
   - track: {fileID: 8300000, guid: 1977be489eb044649827d3c545bfa1f2, type: 3}
     weight: 25
